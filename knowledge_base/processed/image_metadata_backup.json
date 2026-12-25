@@ -1,0 +1,202 @@
+[
+  {
+    "id": "img_001",
+    "filename": "img_001.png",
+    "path": "knowledge_base/images/img_001.png",
+    "section": "3.1在windows系统下",
+    "description": "这是一张软件界面截图，展示的是企业云盘或团队共享文件管理界面中的“常用软件”文件夹。界面左侧为导航栏，包含“搜索”框、“文件”“相册”标签，以及“最近查看”“我的空间”“我分享的”入口；在“共享”分组下可见“光羽芯辰科技有限公司”“HR制度”“常用软件”（当前选中）、“项目文件”“入职培训”等目录，左下角显示“0 KB 已用”。右侧主区域顶部标题为“常用软件”，面包屑导航显示“常用软件”，右上角有成员图标及数字“269”、菜单按钮，操作栏包含蓝色“上传”按钮、“新建”按钮、列表/分栏/网格视图切换按钮和信息图标。文件列表按“名称”“最近更新”“更新者”“大小”四列展示，包含多个开发工具、环境安装包、插件和配置文件，具体有：Miniconda3-py39_4.9.2-Linux-x86_64.sh（58.6 MB，肖欣庭，2024年10月28日）、MobaXterm_Installer_v23.5.zip（40.2 MB，肖欣庭，2024年10月28日）、models.json（74 KB，江晋杭，今天 13:50）、Netron-Setup-7.8.4.exe（145 MB，肖欣庭，2024年10月18日）、openai-chatgpt-26.5810.52044-linux-x64.vsix（218 MB，江晋杭，11月3日）、openai.chatgpt-26.5810.52044@win32-x64.vsix（350 MB，江晋杭，11月3日）、operators_core-0.1.0-py3-none-any(4).txt（32 KB）、operators_core-0.1.0-py3-none-any(5).txt（32 KB）、operators_core-0.1.0-py3-none-any.txt（218 MB，均为肖欣庭，9月1日）、ScreenToGif.2.41.Setup.x64.msi（76.9 MB，肖欣庭，2024年10月28日）以及Snipaste-2.10.1-x64.zip（48.3 MB，刘夫伟，2025年4月18日）。该图可帮助Windows系统下的用户快速定位并下载团队共享的常用软件安装包、VS Code插件及配置脚本，解决开发环境搭建和常用工具获取的问题。",
+    "content_type": "image/png"
+  },
+  {
+    "id": "img_002",
+    "filename": "img_002.jpg",
+    "path": "knowledge_base/images/img_002.jpg",
+    "section": "3.1在windows系统下",
+    "description": "这是一张 Visual Studio Code（VS Code）深色主题的软件界面截图，展示了扩展管理侧边栏及通过 VSIX 安装扩展的操作指引。\n\n图片主要展示在 Windows 系统下手动安装扩展的两步操作流程：\n1. 红色箭头指向左侧活动栏底部的“扩展”图标（四个方块组成的图标），并标注“1、点击扩展”。\n2. 红色箭头指向“扩展”面板右上角的“...”更多操作按钮，并标注“2、从vsix安装”。\n\n界面中的关键文字与元素包括：\n- 面板标题：“扩展”。\n- 搜索框提示文字：“在应用商店中搜索扩展”，右侧带有筛选/清除图标。\n- 右上角按钮：刷新图标和“...”更多操作菜单。\n- 扩展列表分组：“> 本地 - 已安装”和展开状态的“SSH: 10.12.218.8 - 已安装”（右侧有云同步图标及数字“2”角标）。\n- 已安装的远程扩展项：\n  - “JavaScript Debugger Companion Extension”，描述为“Companion extension to js-debug that provid...”，发布者为“Microsoft”，带有蓝色叉号角标、信息图标和齿轮设置图标。\n  - “Python Debugger”，描述为“Python Debugger extension using debugpy.”，发布者为“ms-python”，带有蓝色叉号角标和齿轮设置图标。\n\n该图片可帮助用户解决在 VS Code 中找不到扩展入口或不知道如何通过本地 VSIX 文件安装扩展的问题，尤其适用于配置远程 SSH 环境下的调试扩展。",
+    "content_type": "image/jpeg"
+  },
+  {
+    "id": "img_003",
+    "filename": "img_003.png",
+    "path": "knowledge_base/images/img_003.png",
+    "section": "3.1在windows系统下",
+    "description": "这是一张 Windows 文件资源管理器界面截图，展示了 AI Coding 相关安装包与配置文件的存放目录。\n\n图片顶部地址栏路径为：`此电脑 > share (X:) > 光羽内部共享 > AI_Coding`。文件列表包含“名称”“修改日期”“类型”“大小”四列，主要展示用于 Windows/Linux 环境的 VSIX 插件安装包、压缩包以及配置文件。\n\n图中用红色方框重点标出了三个配置文件：\n- `models.json`（JSON 源文件，113 KB，修改日期 2026/10/21 18:43）\n- `config.toml`（Toml 源文件，1 KB，修改日期 2026/10/27 14:08）\n- `auth.json`（JSON 源文件，1 KB，修改日期 2026/10/27 14:07）\n\n列表中其他可见文件包括：\n- `Anthropic.claude-code-2.1.238@win32-x64....`（VSIX 文件，106,074 KB）\n- `cdervis.vscode-pi-0.41.0-vscode1.97-node2...`（VSIX 文件，16,850 KB）\n- `claude-code-2.1.238-linux-x64.vsix`（VSIX 文件，103,728 KB）\n- `openai.chatgpt-26.5810.52044@win32-x64....`（VSIX 文件，358,691 KB，当前处于浅蓝色选中状态）\n- `openai-chatgpt-26.5810.52044-linux-x64.vsix`（VSIX 文件，223,444 KB）\n- `siphal_api.zip`（压缩(zipped)文件夹，63 KB）\n\n该截图可帮助 Windows 用户在共享目录中快速定位并获取 AI Coding 所需的插件安装包（如 Claude Code、ChatGPT 等 VSIX 文件）以及需要重点配置或替换的 `models.json`、`config.toml`、`auth.json` 文件，从而完成本地环境搭建与模型/认证配置。",
+    "content_type": "image/png"
+  },
+  {
+    "id": "img_004",
+    "filename": "img_004.png",
+    "path": "knowledge_base/images/img_004.png",
+    "section": "3.1在windows系统下",
+    "description": "这是一张软件界面截图，展示的是文件管理或代码仓库中的文件列表界面。\n\n图片主要展示了三个配置文件的名称、更新状态、更新者及文件大小信息，用于在 Windows 系统下配置 AI Coding 环境时核对或获取相关配置文件。界面顶部表头部分被截断，可辨认的列标题包括“名称”、“最近更新”（右侧带有蓝色排序箭头）、“更新者”和“大小”。\n\n列表中包含以下关键内容：\n1. `auth.json`：左侧为 `</>` 代码文件图标，状态为绿色对勾图标，最近更新为“刚刚”，更新者为“江晋杭”，大小为“1 KB”。\n2. `config.toml`：左侧为普通文档图标，状态为绿色对勾图标，最近更新为“刚刚”，更新者为“江晋杭”，大小为“1 KB”。\n3. `models.json`：左侧为 `</>` 代码文件图标，状态为绿色对勾图标，最近更新为“刚刚”，更新者为“江晋杭”，大小为“112 KB”。\n\n图片背景中带有浅色斜向水印，隐约可见“2026-11-05”及包含“jiang”的字样，其余部分较淡无法完全辨认。\n\n该图片可帮助用户在 Windows 系统下确认 AI Coding 所需的认证文件（`auth.json`）、配置文件（`config.toml`）和模型配置文件（`models.json`）是否已正确上传或更新，并核对文件大小与更新状态。",
+    "content_type": "image/png"
+  },
+  {
+    "id": "img_005",
+    "filename": "img_005.png",
+    "path": "knowledge_base/images/img_005.png",
+    "section": "3.1在windows系统下",
+    "description": "这是一张配置文件代码截图（TOML 格式），带有红色矩形框选和红色中文批注，属于技术手册中的配置示例图。\n\n图片主要展示在 Windows 系统下配置 AI Coding 工具（如 Codex 客户端）的模型目录路径、模型参数、功能开关、自定义模型提供商（cch）地址及沙箱网络权限的操作。\n\n图片中的关键配置项与批注包括：\n1. 模型目录路径（红框标注）：`model_catalog_json = 'C:\\Users\\xxx(用户名) \\.codex\\models.json'`，右侧红字批注“修改为你的models.json的地址（只有用户名不一样）”以及“注意此处是单引号”。\n2. 模型与运行策略配置：`model_provider = \"cch\"`、`model = \"gpt-5.6-sol\"`、`model_reasoning_effort = \"high\"`、`disable_response_storage = true`、`approval_policy = \"never\"`、`sandbox_mode = \"workspace-write\"`、`personality = \"pragmatic\"`、`web_search = \"disabled\"`、`suppress_unstable_features_warning = true`。\n3. 工具功能开关：`plan_tool = true`、`apply_patch_freeform = true`、`view_image_tool = true`、`unified_exec = false`、`streamable_shell = false`、`rmcp_client = true`。\n4. 模型提供商配置：`[model_providers.cch]` 下包含 `name = \"cch\"`、`base_url = \"http://sw.tokens.transcputing.com\"`（红框标注）、`wire_api = \"responses\"`、`requires_openai_auth = true`。右侧红字批注说明：“硬件同学配置的url是http://hw.tokens.transcputing.com”、“非硬件同学url是http://sw.tokens.transcputing.com”、“即用什么域名申请的api-key就填写对应的域名”。\n5. 沙箱配置：`[sandbox_workspace_write]` 下包含 `network_access = true`。\n\n该图片可帮助 Windows 用户解决配置文件路径填写错误（如漏改用户名、误用双引号）以及 API 接入地址选择错误的问题，指导用户根据自身身份和申请 API Key 的域名正确填写 `models.json` 路径与 `base_url`，从而完成自定义模型服务的接入与网络访问配置。图片正文文字清晰可辨，背景存在浅色斜向水印但不影响配置内容识别。",
+    "content_type": "image/png"
+  },
+  {
+    "id": "img_006",
+    "filename": "img_006.png",
+    "path": "knowledge_base/images/img_006.png",
+    "section": "3.1在windows系统下",
+    "description": "这是一张深色主题的 AI 编程助手软件界面截图，重点展示了模型与推理强度选择下拉菜单。\n\n图片主要展示在对话界面右下角打开配置菜单的操作，并用红色矩形框高亮标出了弹出的下拉菜单。菜单顶部为 `Reasoning`（推理强度）分组，包含 `Low`、`High`、`Extra High` 三个选项，当前勾选（✓）的是 `Extra High`；分隔线下方为模型选择区域，显示 `GLM-5.3` 及 `Model` 标签，包含 `GLM-5.3-FLASH` 和 `GLM-5.3` 两个选项，当前勾选（✓）的是 `GLM-5.3`。\n\n界面其他关键元素包括：右下角触发菜单的按钮显示 `GLM-5.3 Extra High` 及下拉箭头，右侧有一个圆形停止按钮（内含方形图标）；底部输入框占位文字为 `Ask for follow-up changes`；左下角有 `+` 按钮以及带黄色图标和下拉箭头的 `Full access` 权限选项；左上角显示 `Thinking` 及下拉箭头。背景区域可见两行命令执行记录 `Ran python3 - <<'PY' import sqlite3 p='/localdata/litellm/litellm_context_monitor.d...`（路径后半部分被遮挡），以及一段中文回复：“我会用“前 3 个上下文记录的 digest”（system + tools + 第一条 user）作为分支 key... 不同子任务分开；然后在每个分支内按相邻请求重算公共前缀。这个更接近每个 ag...”（右侧部分被菜单遮挡）。\n\n该图片可帮助用户了解如何在 AI Coding 工具中切换模型（如 GLM-5.3 与 GLM-5.3-FLASH）和调整推理强度（Low/High/Extra High），以及确认完全访问权限（Full access）设置，从而根据任务复杂度平衡推理质量与响应速度。",
+    "content_type": "image/png"
+  },
+  {
+    "id": "img_007",
+    "filename": "img_007.png",
+    "path": "knowledge_base/images/img_007.png",
+    "section": "3.2在Linux系统下",
+    "description": "这是一张 Visual Studio Code（VS Code）软件界面截图，展示了在 Linux 系统下通过 Remote-SSH 进行远程连接的操作步骤。图片主要功能是指导用户从编辑器左下角打开远程连接菜单，并选择连接到远程主机。界面左下角状态栏的远程连接图标（`><`）被红框标出，旁边有红色文字标注“1.远程连接”；点击后顶部弹出标题为“选择选项以打开远程窗口”的菜单，其中“连接到主机...”选项被蓝色高亮并加红框，右侧显示“Remote-SSH”，菜单右侧有红色文字标注“2.点击后，输入用户名@服务器地址”。菜单中其他可见选项包括“将当前窗口连接到主机...”、“打开远程存储库...”（右侧标注“远程存储库”）、“Tunnel”（右侧标注“安装”）、“Dev Container”、“WSL”和“GitHub Codespace”。背景界面可见“欢迎”、“Open Agents Window”按钮、“无新通知”、“启动”等文字。该图可帮助用户解决如何在 VS Code 中通过 Remote-SSH 插件发起远程连接并输入“用户名@服务器地址”的问题。",
+    "content_type": "image/png"
+  },
+  {
+    "id": "img_008",
+    "filename": "img_008.jpg",
+    "path": "knowledge_base/images/img_008.jpg",
+    "section": "3.2在Linux系统下",
+    "description": "这是一张 Visual Studio Code（VS Code）深色主题的软件界面截图，展示的是“扩展”管理侧边栏及通过 VSIX 安装扩展的操作指引。界面左侧活动栏中，红色箭头指向由四个方块组成的扩展图标，并标注“1、点击扩展”；右侧主面板顶部标题为“扩展”，下方是带有“在应用商店中搜索扩展”提示文字的搜索框，右上角有刷新图标和“...”更多操作按钮，红色箭头指向“...”按钮并标注“2、从vsix安装”。扩展列表中包含折叠的“本地 - 已安装”分组，以及展开的“SSH: 10.12.218.8 - 已安装”远程分组（右侧带有云同步图标和数字“2”徽标）；该 SSH 分组下显示已安装的两个扩展：一是“JavaScript Debugger Companion Extension”（发布者 Microsoft，描述为“Companion extension to js-debug that provid...”，带蓝色远程标识、信息图标和设置齿轮），二是“Python Debugger”（发布者 ms-python，描述为“Python Debugger extension using debugpy.”，带蓝色远程标识和设置齿轮）。该图用于指导用户在 Linux 远程 SSH 开发环境中打开扩展面板，并通过右上角更多菜单选择从 VSIX 文件安装扩展，同时可查看当前远程主机已安装的调试扩展。",
+    "content_type": "image/jpeg"
+  },
+  {
+    "id": "img_009",
+    "filename": "img_009.png",
+    "path": "knowledge_base/images/img_009.png",
+    "section": "3.2在Linux系统下",
+    "description": "这是一张 VS Code（或基于 VS Code 的 IDE）软件界面截图，展示了在 Linux 容器环境下通过本地 VSIX 文件安装扩展的操作界面。\n\n**主要功能与操作：**\n界面左侧为“扩展”管理面板，当前已连接到容器环境 `MILLER_TEST_2:LATEST`；界面中央弹出“从 VSIX 文件安装”对话框。用户在路径输入框中输入了 `/root/`，下方列出了该目录下的文件夹，图中用红色箭头重点指向右上角的“显示本地”按钮，用于引导用户点击该按钮浏览并选择本地 VSIX 扩展文件进行安装。\n\n**关键文字、按钮与配置项：**\n- 顶部菜单栏：`文件(F)`、`编辑(E)`、`选择(S)`、`查看(V)`、`...`\n- 左侧扩展面板：\n  - 标题：`扩展`\n  - 搜索框：`在应用商店中搜索扩展`\n  - 分组：`本地 - 已安装`（数量 12）、`容器 MILLER_TEST_2:LATEST (MILLER...`（数量 3）\n  - 容器内已安装扩展：`CodeSnap`（adpyke）、`Python`（ms-python，672ms）、`Python Debugger`（ms-python，154ms）\n- 中央弹窗：\n  - 标题：`从 VSIX 文件安装`\n  - 路径输入框：`/root/`\n  - 按钮：`安装`、`显示本地`（红色箭头所指）\n  - 目录列表：`..`、`.cache`、`.claude`、`.codex`、`.conda`、`.config`、`.gnupg`、`.keras`、`.local`、`.modelscope`\n- 底部提示：`显示所有命令 Ctrl + Shift + A`\n\n**可解决的问题：**\n帮助用户在 Linux 系统或容器环境中，了解如何打开“从 VSIX 文件安装”窗口、输入 `/root/` 路径并点击“显示本地”按钮，从而找到并安装本地下载的 VSIX 扩展包。",
+    "content_type": "image/png"
+  },
+  {
+    "id": "img_010",
+    "filename": "img_010.png",
+    "path": "knowledge_base/images/img_010.png",
+    "section": "3.2在Linux系统下",
+    "description": "这是一张软件界面截图，展示了一个文件列表（目录/文件管理界面）。图片主要展示三个配置与数据文件的列表信息，用于在Linux系统下查看或确认AI Coding相关配置文件的状态。列表顶部可见部分表头字段：“名称”、“最近更新”、“更新者”、“大小”。列表中包含三个文件：\n1. `auth.json`：带有`</>`代码文件图标，右侧显示绿色对勾状态图标，最近更新为“刚刚”，更新者为“江晋杭”，大小为“1 KB”。\n2. `config.toml`：带有普通文档图标，右侧显示绿色对勾状态图标，最近更新为“刚刚”，更新者为“江晋杭”，大小为“1 KB”。\n3. `models.json`：带有`</>`代码文件图标，右侧显示绿色对勾状态图标，最近更新为“刚刚”，更新者为“江晋杭”，大小为“112 KB”。\n\n该图片可帮助用户在Linux环境下定位和核对AI编程工具所需的认证文件（`auth.json`）、配置文件（`config.toml`）和模型配置文件（`models.json`），确认这些文件已存在且处于最新更新/同步状态。图片背景中带有浅色斜向水印文字（部分模糊无法完全辨认）。",
+    "content_type": "image/png"
+  },
+  {
+    "id": "img_011",
+    "filename": "img_011.png",
+    "path": "knowledge_base/images/img_011.png",
+    "section": "3.2在Linux系统下",
+    "description": "这是一张 Windows 文件资源管理器界面截图，展示了共享目录中的 AI Coding 相关插件安装包与配置文件列表。\n\n图片顶部路径栏显示为：`此电脑 > share (X:) > 光羽内部共享 > AI_Coding`。文件列表包含“名称”“修改日期”“类型”“大小”四列，主要文件包括：\n- 被红框重点标出的配置文件：`models.json`（JSON 源文件，113 KB）、`config.toml`（Toml 源文件，1 KB）和 `auth.json`（JSON 源文件，1 KB）。\n- VSIX 插件文件：`Anthropic.claude-code-2.1.238@win32-x64....`、`cdervis.vscode-pi-0.41.0-vscode1.97-node2...`、`claude-code-2.1.238-linux-x64.vsix`、`openai.chatgpt-26.5810.52044@win32-x64....`（当前呈浅蓝色选中状态）、`openai-chatgpt-26.5810.52044-linux-x64.vsix`。\n- 压缩包：`siphal_api.zip`（压缩(zipped)文件夹，63 KB）。\n\n部分较长文件名在界面中被省略号截断，无法辨认完整后缀。该图用于指导用户在 Linux 系统下配置 AI Coding 时，从共享目录中准确找到并获取所需的配置文件（`models.json`、`config.toml`、`auth.json`）以及对应的 Linux 版 VSIX 插件包，避免误选 Windows 版本或遗漏关键配置。",
+    "content_type": "image/png"
+  },
+  {
+    "id": "img_012",
+    "filename": "img_012.png",
+    "path": "knowledge_base/images/img_012.png",
+    "section": "3.2在Linux系统下",
+    "description": "这是一张带有红色标注框和红色说明文字的代码配置截图（TOML 格式配置文件片段），展示了 AI Coding 工具在 Linux 系统下的模型与提供方配置参数。\n\n图片主要展示如何配置模型目录路径、默认模型、推理强度、权限策略、功能开关以及自定义模型提供方（`cch`）的接口地址。关键配置项与文字包括：\n- 顶部红框标注：`model_catalog_json = \"C:\\Users\\xxx(用户名) \\.codex\\models.json\"`，右侧红字提示“修改为你的models.json的地址”。\n- 基础模型与策略配置：`model_provider = \"cch\"`、`model = \"gpt-5.6-sol\"`、`model_reasoning_effort = \"high\"`、`disable_response_storage = true`、`approval_policy = \"never\"`、`sandbox_mode = \"workspace-write\"`、`personality = \"pragmatic\"`、`web_search = \"disabled\"`、`suppress_unstable_features_warning = true`；右侧红字提示“注意此处是单引号”。\n- 工具与执行开关：`plan_tool = true`、`apply_patch_freeform = true`、`view_image_tool = true`、`unified_exec = false`、`streamable_shell = false`、`rmcp_client = true`。\n- 模型提供方配置 `[model_providers.cch]`：`name = \"cch\"`、`base_url = \"http://sw.tokens.transputing.com\"`（红框标注）、`wire_api = \"responses\"`、`requires_openai_auth = true`。\n- `base_url` 右侧红字说明：“硬件同学配置的url是http://hw.tokens.transputing.com”、“非硬件同学url是http://sw.tokens.transputing.com”、“即用什么域名申请的api-key就填写对应的域名”。\n- 底部沙箱配置 `[sandbox_workspace_write]`：`network_access = true`。\n\n该图片可帮助用户解决配置文件编写与修改问题，指导用户正确替换 `models.json` 路径、注意引号格式，并根据申请 API Key 的域名（硬件或非硬件）正确填写对应的 `base_url`。",
+    "content_type": "image/png"
+  },
+  {
+    "id": "img_013",
+    "filename": "img_013.png",
+    "path": "knowledge_base/images/img_013.png",
+    "section": "4.1在windows系统下",
+    "description": "这是一张 Visual Studio Code（VS Code）软件界面截图，展示了在 Windows 系统下通过 VSIX 安装扩展插件的操作步骤。\n\n图片主要展示如何打开扩展面板并调出“从 VSIX 安装...”功能。界面左侧活动栏中的“扩展”图标被红框标出（图标右下角带有数字“3”的蓝色角标）；右侧“扩展”面板顶部显示“在应用商店中搜索扩展”输入框及“已安装”扩展列表，面板右上角的“...”更多操作按钮被红框标出。点击该按钮后弹出的下拉菜单中，“从 VSIX 安装...”选项被红框重点标出。\n\n下拉菜单中可见的其他选项包括：“视图”、“检查扩展更新”、“更新所有扩展”、“为扩展禁用自动更新”、“启用所有扩展”、“禁用所有已安装的扩展”、“显示正在运行的扩展”、“开始扩展二等分”。顶部菜单栏可见“文件(F)”、“编辑(E)”、“选择(S)”、“查看(V)”、“转到(G)”、“运行(R)”及搜索框“sglang”。已安装扩展列表中可见 Codex Audio、Dev Containers、Docx/ODT Viewer、ESLint、Markdown All in One、Markdown Preview Mermaid Support、Pendant - Pi Agent for VS Code 等插件及其简介和作者信息。\n\n该截图可帮助用户解决在 VS Code 中手动安装本地 .vsix 扩展包的问题，指导用户依次点击左侧扩展图标、右上角“...”菜单并选择“从 VSIX 安装...”。",
+    "content_type": "image/png"
+  },
+  {
+    "id": "img_014",
+    "filename": "img_014.png",
+    "path": "knowledge_base/images/img_014.png",
+    "section": "4.1在windows系统下",
+    "description": "这是一张深色主题的软件界面截图，展示了 AI 编程助手对话输入框底部的模型与推理强度配置菜单。\n\n图片主要展示如何分别选择模型和设置推理强度。底部工具栏中，红色方框分别圈出了模型选择项“GLM-5.3”和推理强度按钮“中”，右侧配有红色标注文字“分别选择模型和选择推理强度”。点击“中”后向上展开了一个推理强度下拉菜单，包含 6 个档位选项：\n- “MX 最高（作为 max 发送）”\n- “XH 超高（作为 max 发送）”\n- “H 高（作为 high 发送）”\n- “M 中（作为 medium 发送）”，当前处于选中高亮状态，右侧有白色圆点标记\n- “L 低（作为 low 发送）”\n- “MI 最小（作为 low 发送）”\n\n界面其他可见元素包括：输入框内的“+”号、带绿色对勾的“完成”字样、部分被遮挡的提示文字“询问任何...”，以及底部左侧的圆形图标、书签图标和模型图标。\n\n该图片可帮助 Windows 系统下的用户了解如何在 AI Coding 工具中切换底层模型（如 GLM-5.3），并根据任务需求调整推理强度/思考深度档位（对应发送给模型的 low、medium、high、max 参数）。",
+    "content_type": "image/png"
+  },
+  {
+    "id": "img_015",
+    "filename": "img_015.png",
+    "path": "knowledge_base/images/img_015.png",
+    "section": "4.1在windows系统下",
+    "description": "这是一张深色主题的 AI 编程助手软件界面截图，重点展示了通过红框标注的“内置”工具配置弹窗。\n\n图片主要展示在 Windows 系统下对 AI 编程助手内置工具（Tool）进行开关配置的操作。弹窗位于界面中右侧，由底部工具栏的扳手图标触发或关联，列出了多个可供模型调用的内置能力及其启用状态：\n- 红框内标题为“内置”，包含以下配置项：\n  - 已开启（蓝色开关）：`read`、`bash`、`edit`、`write`、`grep`、`find`、`ls`\n  - 已关闭（灰色开关）：`powershell`\n- 红框下方同一菜单中还包含两个已关闭（灰色开关）的选项：`codemode`、`tool_search`。\n\n背景界面为对话与执行区域，可见部分文字和状态信息：\n- 上方文本：`glm-5.3-flash：全部字段...`（部分被遮挡）、`结论：把 baseUrl 改回 transc...`（中间被弹窗遮挡）`这版写入。`\n- 执行状态：`✓ 完成 1m 0s · 32 tok/s`\n- 底部输入框：左侧有 `+` 按钮，占位提示文字为“询问任何内容”\n- 底部状态栏：包含模型标识 `GLM-5.3`、语言标识 `中`、灯泡图标和扳手图标等。\n\n该图片可帮助用户了解如何在 AI Coding 客户端中查看和调整内置工具权限，例如在 Windows 环境下开启或关闭 `powershell`、`bash`、文件读写（`read`/`write`/`edit`）及检索（`grep`/`find`/`ls`）等工具，从而控制模型可执行的操作范围或排查工具调用相关问题。",
+    "content_type": "image/png"
+  },
+  {
+    "id": "img_016",
+    "filename": "img_016.png",
+    "path": "knowledge_base/images/img_016.png",
+    "section": "4.2在Linux系统下",
+    "description": "这是一张 Visual Studio Code（VS Code）软件界面截图，展示了在扩展管理面板中通过菜单手动安装 VSIX 扩展包的操作路径。\n\n图片主要内容与操作：\n1. 左侧活动栏中，红框标出了“扩展”图标（带有数字“3”的角标），当前已打开“扩展”侧边栏。\n2. 扩展面板顶部包含“在应用商店中搜索扩展”输入框，下方“已安装”列表中展示了多个已安装扩展，包括 Codex Audio（OpenAI）、Dev Containers（Microsoft）、Docx/ODT Viewer（Shahil Kumar）、ESLint（Microsoft）、Markdown All in One（Yu Zhang）、Markdown Preview Mermaid Support（Matt Bierner）以及 Pendant - Pi Agent for VS Code 等。\n3. 扩展面板右上角的“...”更多操作按钮被红框标出，点击后展开下拉菜单。\n4. 下拉菜单中包含以下选项：“视图”、“检查扩展更新”、“更新所有扩展”、“为扩展禁用自动更新”、“启用所有扩展”、“禁用所有已安装的扩展”、“显示正在运行的扩展”、“开始扩展二等分”，以及被红框重点标出的“从 VSIX 安装...”。\n5. 界面顶部菜单栏可见“文件(F)”、“编辑(E)”、“选择(S)”、“查看(V)”、“转到(G)”、“运行(R)”等菜单，顶部搜索框内显示“sglang”。\n\n该截图用于指导用户在 Linux 系统下的 VS Code 中，通过“扩展”面板的更多操作菜单选择“从 VSIX 安装...”，从而完成本地扩展包的离线或手动安装，同时也可用于查看和管理已安装的扩展。",
+    "content_type": "image/png"
+  },
+  {
+    "id": "img_017",
+    "filename": "img_017.png",
+    "path": "knowledge_base/images/img_017.png",
+    "section": "▌ 05    常见问题解决",
+    "description": "这是一张深色背景的配置文件（TOML 格式）代码截图，属于代码/配置片段类型。图片展示了两个配置段落：上方为 `[sandbox_workspace_write]` 配置项，其下设置了 `network_access = true`（开启沙箱工作区写入的网络访问）；下方用红色矩形框重点标出了 `[agents]` 配置项及其下的 `enabled = false`（禁用 agents 功能）。该截图用于在“常见问题解决”章节中指导用户定位并修改相关配置，帮助用户解决沙箱网络访问受限或需要关闭/禁用 agents 功能以排查异常的问题。",
+    "content_type": "image/png"
+  },
+  {
+    "id": "img_018",
+    "filename": "img_018.png",
+    "path": "knowledge_base/images/img_018.png",
+    "section": "▌ 05    常见问题解决",
+    "description": "这是一张终端错误日志截图，深色背景上以白色等宽字体显示单行报错信息。图片展示了构建沙箱命令失败时的致命错误提示，关键文本为：`error building bubblewrap command: Fatal error: cannot enforce sandbox read-only path /workspace1`。该图片用于帮助用户定位和排查 AI Coding 运行环境中 bubblewrap 沙箱初始化失败的问题，特别是无法对 `/workspace1` 路径强制执行只读沙箱限制的报错，便于在“常见问题解决”章节中检索对应的故障原因与修复方法。",
+    "content_type": "image/png"
+  },
+  {
+    "id": "img_019",
+    "filename": "img_019.png",
+    "path": "knowledge_base/images/img_019.png",
+    "section": "▌ 05    常见问题解决",
+    "description": "这是一张深色主题的软件界面截图，展示了 AI 编程助手的对话输入框区域。输入框上方显示占位提示文字“Ask for follow-up changes”，左下角有一个“+”按钮；其右侧被红色矩形框重点标出，包含一个黄色盾牌感叹号图标和黄色文字“Full access”（完全访问权限）。输入框右下角显示模型与档位配置“GLM-5.3 Extra High”，最右侧为圆形的向上箭头发送按钮。该图主要用于指导用户在遇到 AI 无法修改文件或执行操作等权限受限问题时，找到并开启“Full access”完全访问模式。",
+    "content_type": "image/png"
+  },
+  {
+    "id": "img_020",
+    "filename": "img_020.png",
+    "path": "knowledge_base/images/img_020.png",
+    "section": "▌ 05    常见问题解决",
+    "description": "这是一张深色主题的软件界面截图，展示 AI 编程工具在流式响应过程中连接中断并重连失败的状态提示。图片左上角显示状态文字“Reconnecting 5/5”，表示正在进行第 5 次（共 5 次）重连；下方是一个带感叹号图标的圆角错误提示条，内容为“stream disconnected before completion: idle timeout waiting for SSE”，说明流式传输在完成前断开，原因是等待 SSE（Server-Sent Events）时发生空闲超时。该图可用于帮助用户定位和解决 AI 编程工具因 SSE 空闲超时、网络连接不稳定或服务端响应超时导致的流式输出中断及重连耗尽问题。",
+    "content_type": "image/png"
+  },
+  {
+    "id": "img_021",
+    "filename": "img_021.png",
+    "path": "knowledge_base/images/img_021.png",
+    "section": "▌ 05    常见问题解决",
+    "description": "这是一张深色主题的代码/配置文件截图，带有行号（显示第16至26行），属于 TOML 格式的配置片段。图片主要展示自定义模型提供商（model_providers）与沙箱工作区写入（sandbox_workspace_write）的配置项，并在第24行下方用一条红色粗横线将两个配置块分隔开。\n\n关键文字与配置项如下：\n- 第16行（顶部略有裁切）：`mcp_client = true`\n- 第18行：`[model_providers.cch]`\n- 第19行：`name = \"cch\"`\n- 第20行：`base_url = \"http://hw.tokens.transcputing.com\"`\n- 第21行：`wire_api = \"responses\"`\n- 第22行：`requires_openai_auth = true`\n- 第23行：`stream_idle_timeout_ms = 600000`\n- 第24行：空行，下方标有红色横线\n- 第25行：`[sandbox_workspace_write]`\n- 第26行：`network_access = true`\n\n该截图可帮助用户在“常见问题解决”章节中核对或修改模型提供商的接口地址、API 协议类型、OpenAI 认证要求、流式响应空闲超时时间，以及开启沙箱工作区的网络访问权限。图片右侧存在浅色斜向水印，文字模糊无法辨认。",
+    "content_type": "image/png"
+  },
+  {
+    "id": "img_022",
+    "filename": "img_022.png",
+    "path": "knowledge_base/images/img_022.png",
+    "section": "▌ 05    常见问题解决",
+    "description": "这是一张软件界面错误提示截图，展示了一个白色圆角通知条，左侧带有圆形感叹号错误图标。提示内容为一段字节字符串格式的 API 错误响应：`b'{\"error\":{\"message\":\"Unsupported Responses API input item type: \\'custom_tool_call\\' None\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":400}}'`。其中关键信息包括错误消息 `Unsupported Responses API input item type: 'custom_tool_call' None`、错误类型 `invalid_request_error`、参数 `param: null` 以及状态码 `code: 400`。该图片用于帮助用户排查和解决调用 Responses API 时因传入不支持的输入项类型 `custom_tool_call` 而触发的 400 无效请求错误。",
+    "content_type": "image/png"
+  },
+  {
+    "id": "img_023",
+    "filename": "img_023.png",
+    "path": "knowledge_base/images/img_023.png",
+    "section": "▌ 05    常见问题解决",
+    "description": "这是一张深色主题的软件界面截图，展示了在 AI 编程助手客户端中复制当前会话 ID（Session ID）的操作路径。\n\n图片主要展示的功能与操作：\n- 当前对话标题为“对比 Qwen3 VL 脚本与模型配置”。\n- 界面右上角用红框标出了“...”更多操作按钮（旁边为历史记录图标，右侧还有设置齿轮和编辑/新建图标）。\n- 点击“...”后展开下拉菜单，包含“Rename chat”、“Remove from onnx-tool”、“Archive chat”以及被红框标出的“Copy”选项。\n- 鼠标悬停或点击“Copy”后展开二级子菜单，包含“Copy working directory”、“Copy session ID”、“Copy deeplink”和“Copy as Markdown”，其中“Copy session ID”被红框重点标出。\n- 背景对话内容中可见“最终判断”、“memory_read / me...”、“...r/elementwise 正确，attention”、“...果按真实 causal attention，应约”、“减半。”等文字片段。\n\n该图片可帮助用户解决在遇到问题或需要反馈排查时，如何通过“... -> Copy -> Copy session ID”路径快速获取并复制当前会话 ID 的操作问题。",
+    "content_type": "image/png"
+  },
+  {
+    "id": "img_024",
+    "filename": "img_024.png",
+    "path": "knowledge_base/images/img_024.png",
+    "section": "▌ 05    常见问题解决",
+    "description": "这是一张深色主题的软件界面错误提示条截图。图片展示了一个圆角矩形通知横幅，左侧带有圆圈感叹号警告图标，右侧显示关键错误信息：“exceeded retry limit, last status: 429 Too Many Requests”。该提示表示请求重试次数已超过限制，最后一次请求状态为 429（请求过多/触发限流）。在 AI Coding 使用手册的“常见问题解决”章节中，该图用于帮助用户识别和排查调用 AI 接口时因请求频率过高、并发超限或配额受限导致的失败问题，提示用户降低请求频率、稍后重试或检查接口限流与配额配置。",
+    "content_type": "image/png"
+  },
+  {
+    "id": "img_025",
+    "filename": "img_025.png",
+    "path": "knowledge_base/images/img_025.png",
+    "section": "▌ 05    常见问题解决",
+    "description": "这是一张深色主题的软件界面（或终端/对话状态栏）截图，展示了 AI 编程助手在生成响应过程中的状态提示与报错信息。画面自上而下依次包含三行关键内容：第一行带有文档压缩图标，文字为“Context automatically compacted”（上下文已自动压缩）；第二行带有网络连接图标，文字为“Reconnecting 5/5”（正在重连，第 5/5 次）；第三行是一个带感叹号图标的灰色圆角警告提示条，文字为“stream disconnected before completion: Incomplete response returned, reason: max_output_tokens”（流在完成前断开：返回了不完整的响应，原因：max_output_tokens）。该截图用于帮助用户排查 AI 编程过程中响应中断的问题，明确提示错误原因是输出 token 达到上限（max_output_tokens）导致流式传输提前断开，同时显示上下文已自动压缩且重连次数已达上限，便于用户据此调整输出长度限制、拆分任务或检查模型配置。",
+    "content_type": "image/png"
+  }
+]

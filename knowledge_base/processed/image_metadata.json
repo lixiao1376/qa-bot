@@ -1,0 +1,649 @@
+[
+  {
+    "id": "img_001",
+    "filename": "img_001.png",
+    "path": "knowledge_base/images/img_001.png",
+    "section": "AI Coding 编程使用手册",
+    "subsection": "▌ 03    vscode 配置 codex 扩展插件",
+    "heading_path": [
+      "AI Coding 编程使用手册",
+      "▌ 03    vscode 配置 codex 扩展插件",
+      "3.1在windows系统下"
+    ],
+    "description": "图片展示的是一个共享网盘/文件管理界面的“常用软件”目录，而非 VSCode 或 Codex 的配置界面。左侧导航包含“文件/相册”“最近查看”“我的空间”“我分享的”“共享”，共享下可见“光羽芯辰科技有限公司”及“HR制度”“常用软件”“项目文件”“入职培训”等目录；当前路径为“常用软件”。右侧文件列表包含 Miniconda3-py39_4.9.2-Linux-x86_64.sh、MobaXterm_Installer_v23.5.zip、models.json、Netron-Setup-7.8.4.exe、openai-chatgpt-26.5810.52044-linux-x64.vsix、openai.chatgpt-26.5810.52044@win32-x64.vsix、operators_core 相关 txt、ScreenToGif.2.41.Setup.x64.msi、Snipaste-2.10.1-x64.zip 等文件，并显示最近更新、更新者和大小。结合章节“vscode 配置 codex 扩展插件 > 3.1在windows系统下”，该图用于说明在 Windows 下可从共享网盘获取 VSCode 扩展安装包（如 win32-x64 的 VSIX 文件）及相关常用软件，为后续安装/配置扩展做准备；但图片本身未直接显示 Codex 配置步骤或 VSCode 界面。",
+    "keywords": [
+      "共享网盘",
+      "常用软件",
+      "VSCode扩展插件",
+      "VSIX安装包",
+      "openai.chatgpt",
+      "Windows",
+      "文件下载",
+      "Miniconda",
+      "MobaXterm",
+      "Netron",
+      "ScreenToGif",
+      "Snipaste"
+    ],
+    "content_type": "image/png"
+  },
+  {
+    "id": "img_002",
+    "filename": "img_002.jpg",
+    "path": "knowledge_base/images/img_002.jpg",
+    "section": "AI Coding 编程使用手册",
+    "subsection": "▌ 03    vscode 配置 codex 扩展插件",
+    "heading_path": [
+      "AI Coding 编程使用手册",
+      "▌ 03    vscode 配置 codex 扩展插件",
+      "3.1在windows系统下"
+    ],
+    "description": "图片展示了在 Windows 系统下使用 VSCode 配置 Codex 扩展插件的界面操作指引。画面为 VSCode 深色主题的“扩展”侧边栏视图，包含两个红色箭头标注的操作步骤：步骤 1 指向左侧活动栏的扩展图标，标注“1、点击扩展”，用于打开扩展管理面板；步骤 2 指向扩展面板右上角的“...”更多操作按钮，标注“2、从vsix安装”，用于通过本地 VSIX 安装包安装扩展插件。界面中可见“在应用商店中搜索扩展”搜索框，以及已安装扩展列表，当前展开显示“SSH: 10.12.218.8 - 已安装”分组下的 JavaScript Debugger Companion Extension 和 Python Debugger 两个扩展。该图帮助用户在 VSCode 中定位扩展入口并找到从 VSIX 安装插件的菜单，以完成 Codex 扩展插件的本地安装配置。",
+    "keywords": [
+      "VSCode",
+      "Visual Studio Code",
+      "Codex 扩展插件",
+      "从 VSIX 安装",
+      "扩展面板",
+      "Windows 配置",
+      "扩展图标",
+      "更多操作菜单",
+      "SSH 远程扩展"
+    ],
+    "content_type": "image/jpeg"
+  },
+  {
+    "id": "img_003",
+    "filename": "img_003.png",
+    "path": "knowledge_base/images/img_003.png",
+    "section": "AI Coding 编程使用手册",
+    "subsection": "▌ 03    vscode 配置 codex 扩展插件",
+    "heading_path": [
+      "AI Coding 编程使用手册",
+      "▌ 03    vscode 配置 codex 扩展插件",
+      "3.1在windows系统下"
+    ],
+    "description": "图片展示Windows文件资源管理器窗口，当前路径为“此电脑 > share (X:) > 光羽内部共享 > AI_Coding”。目录中列出了多个VSIX扩展安装包和配置文件，包括Anthropic.claude-code、cdervis.vscode-pi、claude-code、openai.chatgpt等VSIX文件，以及siphal_api.zip。图中用红框标出了models.json、config.toml和auth.json三个文件，其中openai.chatgpt-26.5810.52044@win32-x64....vsix处于蓝色选中状态。该图用于在Windows系统下配置VSCode的Codex扩展插件时，定位所需的扩展安装包及配置文件。",
+    "keywords": [
+      "VSCode",
+      "Codex",
+      "Windows",
+      "VSIX扩展包",
+      "models.json",
+      "config.toml",
+      "auth.json",
+      "openai.chatgpt",
+      "文件资源管理器",
+      "AI_Coding共享目录"
+    ],
+    "content_type": "image/png"
+  },
+  {
+    "id": "img_004",
+    "filename": "img_004.png",
+    "path": "knowledge_base/images/img_004.png",
+    "section": "AI Coding 编程使用手册",
+    "subsection": "▌ 03    vscode 配置 codex 扩展插件",
+    "heading_path": [
+      "AI Coding 编程使用手册",
+      "▌ 03    vscode 配置 codex 扩展插件",
+      "3.1在windows系统下"
+    ],
+    "description": "图片展示了文件列表界面中的三个 Codex 配置文件：auth.json、config.toml 和 models.json。列表中显示这三个文件均带有绿色对勾状态标记，最近更新时间为“刚刚”，更新者为“江晋杭”，文件大小分别为 1 KB、1 KB 和 112 KB。结合所属章节“vscode 配置 codex 扩展插件 > 3.1在windows系统下”，该图用于展示在 Windows 系统下配置 VSCode Codex 扩展插件时所需的认证文件（auth.json）、配置文件（config.toml）和模型配置文件（models.json）已准备或更新完成。",
+    "keywords": [
+      "Codex",
+      "VSCode",
+      "Windows",
+      "auth.json",
+      "config.toml",
+      "models.json",
+      "配置文件",
+      "扩展插件配置"
+    ],
+    "content_type": "image/png"
+  },
+  {
+    "id": "img_005",
+    "filename": "img_005.png",
+    "path": "knowledge_base/images/img_005.png",
+    "section": "AI Coding 编程使用手册",
+    "subsection": "▌ 03    vscode 配置 codex 扩展插件",
+    "heading_path": [
+      "AI Coding 编程使用手册",
+      "▌ 03    vscode 配置 codex 扩展插件",
+      "3.1在windows系统下"
+    ],
+    "description": "该图片是《AI Coding 编程使用手册》中“VSCode 配置 Codex 扩展插件”章节下“3.1 在 Windows 系统下”的配置示例截图，展示的是 Codex 扩展使用的配置文件片段（TOML 格式）。内容包含模型目录 JSON 路径、模型提供者 cch、模型名称 gpt-5.6-sol、推理强度、审批策略、沙箱模式、网络访问等配置项。图中用红框和红字重点标出两处需要按本机环境修改的内容：一是 model_catalog_json 需改为用户自己的 models.json 地址，路径中的用户名需替换，并注意使用单引号；二是 [model_providers.cch] 下的 base_url，硬件同学应配置为 http://hw.tokens.transcputing.com，非硬件同学配置为 http://sw.tokens.transcputing.com，即根据申请 API Key 时使用的域名填写对应地址。该图用于指导用户在 Windows 下完成 Codex 扩展的本地配置和 API 接入。",
+    "keywords": [
+      "Codex",
+      "VSCode",
+      "Codex 扩展插件",
+      "Windows 配置",
+      "config.toml",
+      "model_catalog_json",
+      "models.json",
+      "model_providers.cch",
+      "base_url",
+      "API Key",
+      "transcputing.com",
+      "sandbox_mode",
+      "approval_policy",
+      "wire_api",
+      "requires_openai_auth"
+    ],
+    "content_type": "image/png"
+  },
+  {
+    "id": "img_006",
+    "filename": "img_006.png",
+    "path": "knowledge_base/images/img_006.png",
+    "section": "AI Coding 编程使用手册",
+    "subsection": "▌ 03    vscode 配置 codex 扩展插件",
+    "heading_path": [
+      "AI Coding 编程使用手册",
+      "▌ 03    vscode 配置 codex 扩展插件",
+      "3.1在windows系统下"
+    ],
+    "description": "图片展示 VSCode 中 Codex 扩展的深色聊天/任务界面，红框标出右下角展开的模型与推理强度选择菜单。菜单顶部为 Reasoning 设置，包含 Low、High、Extra High 三个选项，其中 Extra High 已勾选；下方为 GLM-5.3 模型分组，Model 下列出 GLM-5.3-FLASH 和 GLM-5.3，其中 GLM-5.3 已勾选。界面底部状态显示当前为 GLM-5.3 Extra High，旁边有停止按钮；输入框提示为 Ask for follow-up changes，左下角显示 Full access。背景中还可见 Thinking 下拉、python3 命令片段及中文任务说明。该图用于说明在 VSCode 的 Codex 扩展中配置或切换所用模型及推理强度。",
+    "keywords": [
+      "Codex",
+      "VSCode",
+      "Codex 扩展",
+      "模型配置",
+      "推理强度",
+      "Reasoning",
+      "Extra High",
+      "GLM-5.3",
+      "GLM-5.3-FLASH",
+      "Full access",
+      "Ask for follow-up changes"
+    ],
+    "content_type": "image/png"
+  },
+  {
+    "id": "img_007",
+    "filename": "img_007.png",
+    "path": "knowledge_base/images/img_007.png",
+    "section": "AI Coding 编程使用手册",
+    "subsection": "▌ 03    vscode 配置 codex 扩展插件",
+    "heading_path": [
+      "AI Coding 编程使用手册",
+      "▌ 03    vscode 配置 codex 扩展插件",
+      "3.2在Linux系统下"
+    ],
+    "description": "该图片展示了在 Linux 系统下配置 Codex 扩展插件前，使用 VS Code 进行 Remote-SSH 远程连接的界面操作。图中通过红色标注分两步说明：第一步（标注“1.远程连接”）点击 VS Code 左下角状态栏的远程窗口图标（><）；随后顶部弹出“选择选项以打开远程窗口”菜单，包含“连接到主机... (Remote-SSH)”、“将当前窗口连接到主机...”、“打开远程存储库...”、“Tunnel”、“Dev Container”、“WSL”、“GitHub Codespace”等选项；第二步（标注“2.点击后，输入用户名@服务器地址”）选中并点击高亮框出的“连接到主机... (Remote-SSH)”，之后输入“用户名@服务器地址”即可连接 Linux 服务器。背景界面可见与 Agent 相关的欢迎提示及“Open Agents Window”按钮，对应 Codex 扩展插件的使用环境。",
+    "keywords": [
+      "VS Code",
+      "Codex 扩展插件",
+      "Remote-SSH",
+      "远程连接",
+      "连接到主机",
+      "Linux 系统",
+      "用户名@服务器地址",
+      "选择选项以打开远程窗口",
+      "Open Agents Window"
+    ],
+    "content_type": "image/png"
+  },
+  {
+    "id": "img_008",
+    "filename": "img_008.jpg",
+    "path": "knowledge_base/images/img_008.jpg",
+    "section": "AI Coding 编程使用手册",
+    "subsection": "▌ 03    vscode 配置 codex 扩展插件",
+    "heading_path": [
+      "AI Coding 编程使用手册",
+      "▌ 03    vscode 配置 codex 扩展插件",
+      "3.2在Linux系统下"
+    ],
+    "description": "该图为 Visual Studio Code（VSCode）的扩展管理界面截图，用于说明在 Linux 系统下配置 Codex 扩展插件时的前置操作步骤。图中通过红色箭头和文字标注了两个操作：第一步“1、点击扩展”，指向左侧活动栏的扩展图标；第二步“2、从vsix安装”，指向扩展面板右上角的“...”更多操作按钮，提示用户通过该菜单选择从 VSIX 文件安装插件。界面顶部显示“扩展”标题及“在应用商店中搜索扩展”输入框；下方列表展示了“本地 - 已安装”以及已展开的远程环境“SSH: 10.12.218.8 - 已安装”，其中包含 JavaScript Debugger Companion Extension（Microsoft）和 Python Debugger（ms-python）两个扩展。该图可帮助用户在 Linux 环境下打开 VSCode 扩展面板并找到离线/手动安装 VSIX 插件的入口，以便后续安装 Codex 扩展。",
+    "keywords": [
+      "VSCode",
+      "Visual Studio Code",
+      "Codex 扩展插件",
+      "扩展面板",
+      "从 VSIX 安装",
+      "点击扩展",
+      "Linux",
+      "SSH 远程开发",
+      "JavaScript Debugger Companion Extension",
+      "Python Debugger"
+    ],
+    "content_type": "image/jpeg"
+  },
+  {
+    "id": "img_009",
+    "filename": "img_009.png",
+    "path": "knowledge_base/images/img_009.png",
+    "section": "AI Coding 编程使用手册",
+    "subsection": "▌ 03    vscode 配置 codex 扩展插件",
+    "heading_path": [
+      "AI Coding 编程使用手册",
+      "▌ 03    vscode 配置 codex 扩展插件",
+      "3.2在Linux系统下"
+    ],
+    "description": "图片展示 VSCode 深色界面中的扩展安装操作。左侧为“扩展”面板，显示“在应用商店中搜索扩展”搜索框、“本地 - 已安装”以及容器“MILLER_TEST_2:LATEST”下的 CodeSnap、Python、Python Debugger 等扩展。右侧弹出“从 VSIX 文件安装”对话框，路径输入框中填写了“/root/”，右侧有“安装”和“显示本地”按钮，红色箭头指向“显示本地”按钮；下方列出 /root/ 目录内容，包括 .cache、.claude、.codex、.conda、.config、.gnupg、.keras、.local、.modelscope 等。结合章节背景，该图用于说明在 Linux 系统下通过本地 VSIX 文件安装 Codex 扩展插件时，输入 /root/ 并点击“显示本地”以浏览本地目录、查找 VSIX 安装文件的操作步骤。",
+    "keywords": [
+      "VSCode",
+      "Codex 扩展插件",
+      "从 VSIX 文件安装",
+      "显示本地",
+      "/root/",
+      "VSIX",
+      "Linux",
+      "扩展面板",
+      "本地安装",
+      "Codex"
+    ],
+    "content_type": "image/png"
+  },
+  {
+    "id": "img_010",
+    "filename": "img_010.png",
+    "path": "knowledge_base/images/img_010.png",
+    "section": "AI Coding 编程使用手册",
+    "subsection": "▌ 03    vscode 配置 codex 扩展插件",
+    "heading_path": [
+      "AI Coding 编程使用手册",
+      "▌ 03    vscode 配置 codex 扩展插件",
+      "3.2在Linux系统下"
+    ],
+    "description": "图片展示了在文件列表界面中列出的三个 Codex 配置文件：auth.json、config.toml 和 models.json。列表包含“名称”“最近更新”“更新者”“大小”等列，三个文件均带有绿色对勾状态图标，最近更新时间均为“刚刚”，更新者为“江晋杭”，文件大小分别为 1 KB、1 KB 和 112 KB。结合“vscode 配置 codex 扩展插件 > 3.2在Linux系统下”章节背景，该图用于展示在 Linux 系统下配置 VSCode Codex 扩展插件时所需的认证文件、配置文件及模型配置文件，帮助用户确认或获取对应的 Codex 配置资源。",
+    "keywords": [
+      "Codex",
+      "VSCode",
+      "Codex扩展插件",
+      "Linux配置",
+      "auth.json",
+      "config.toml",
+      "models.json",
+      "配置文件"
+    ],
+    "content_type": "image/png"
+  },
+  {
+    "id": "img_011",
+    "filename": "img_011.png",
+    "path": "knowledge_base/images/img_011.png",
+    "section": "AI Coding 编程使用手册",
+    "subsection": "▌ 03    vscode 配置 codex 扩展插件",
+    "heading_path": [
+      "AI Coding 编程使用手册",
+      "▌ 03    vscode 配置 codex 扩展插件",
+      "3.2在Linux系统下"
+    ],
+    "description": "图片为Windows文件资源管理器窗口，地址栏路径为“此电脑 > share (X:) > 光羽内部共享 > AI_Coding”，展示AI Coding共享目录中的文件列表。列表中包含多个VSIX扩展安装包，如Anthropic.claude-code、cderivs.vscode-pi、claude-code-linux-x64、openai.chatgpt的win32和linux-x64版本等，以及models.json、siphal_api.zip、config.toml、auth.json等文件。红框标出了models.json、config.toml和auth.json三个配置文件；其中openai.chatgpt-26.5810.52044@win32-x64.... VSIX文件处于蓝色选中状态。结合章节“vscode 配置 codex 扩展插件 > 3.2在Linux系统下”，该图用于展示在共享目录中定位Codex/ChatGPT扩展的VSIX安装包及配套配置文件（models.json、config.toml、auth.json），以便在VSCode中配置Codex扩展；目录中同时提供Windows和Linux版本的VSIX安装包，Linux环境下可选用对应的linux-x64 VSIX文件。图片中也存在Pi Agent的VSIX文件，但红框和选中项并非Pi Agent配置。",
+    "keywords": [
+      "VSCode",
+      "Codex扩展",
+      "openai.chatgpt",
+      "VSIX",
+      "models.json",
+      "config.toml",
+      "auth.json",
+      "Linux",
+      "AI_Coding共享目录",
+      "扩展插件配置"
+    ],
+    "content_type": "image/png"
+  },
+  {
+    "id": "img_012",
+    "filename": "img_012.png",
+    "path": "knowledge_base/images/img_012.png",
+    "section": "AI Coding 编程使用手册",
+    "subsection": "▌ 03    vscode 配置 codex 扩展插件",
+    "heading_path": [
+      "AI Coding 编程使用手册",
+      "▌ 03    vscode 配置 codex 扩展插件",
+      "3.2在Linux系统下"
+    ],
+    "description": "该图片展示了在 VSCode 中配置 Codex 扩展插件时的 TOML 格式配置代码片段及红色批注说明。配置内容主要包括：1）通过红框标出 model_catalog_json 项，示例路径为 'C:\\Users\\xxx(用户名) \\.codex\\models.json'，右侧红字提示“修改为你的models.json的地址”，并特别注明“注意此处是单引号”；2）设置 model_provider = \"cch\"、model = \"gpt-5.6-sol\"、model_reasoning_effort = \"high\"、disable_response_storage = true、approval_policy = \"never\"、sandbox_mode = \"workspace-write\"、personality = \"pragmatic\"、web_search = \"disabled\"、suppress_unstable_features_warning = true；3）开启或关闭相关工具与特性，包括 plan_tool = true、apply_patch_freeform = true、view_image_tool = true、unified_exec = false、streamable_shell = false、rmcp_client = true；4）在 [model_providers.cch] 配置段中设置 name = \"cch\"，并用红框标出 base_url = \"http://sw.tokens.transcputing.com\"，右侧红字说明“硬件同学配置的url是http://hw.tokens.transcputing.com”、“非硬件同学url是http://sw.tokens.transcputing.com”、“即用什么域名申请的api-key就填写对应的域名”，同时配置 wire_api = \"responses\" 和 requires_openai_auth = true；5）在 [sandbox_workspace_write] 下设置 network_access = true。该图用于指导用户在配置 Codex 扩展时正确填写本地模型目录路径、模型与沙箱参数，并根据硬件或非硬件身份选择对应的 API 域名。",
+    "keywords": [
+      "Codex",
+      "VSCode",
+      "Codex扩展插件配置",
+      "model_catalog_json",
+      "models.json",
+      "model_provider",
+      "base_url",
+      "cch",
+      "gpt-5.6-sol",
+      "sandbox_mode",
+      "wire_api",
+      "API Key域名",
+      "Linux配置"
+    ],
+    "content_type": "image/png"
+  },
+  {
+    "id": "img_013",
+    "filename": "img_013.png",
+    "path": "knowledge_base/images/img_013.png",
+    "section": "AI Coding 编程使用手册",
+    "subsection": "▌ 04    vscode 配置pi agent 扩展插件",
+    "heading_path": [
+      "AI Coding 编程使用手册",
+      "▌ 04    vscode 配置pi agent 扩展插件",
+      "4.1在windows系统下"
+    ],
+    "description": "图片展示了在 Windows 系统下使用 VS Code 配置 Pi Agent 扩展插件的操作界面。左侧活动栏中的“扩展”图标被红框标出，当前打开的是“扩展”面板的“已安装”列表，列表中可见“Pendant - Pi Agent for VS Code”（描述为 Pi for VS Code and VSCodium）等扩展。面板右上角的“更多操作（...）”按钮被红框标出，点击后展开的下拉菜单中，“从 VSIX 安装...”选项被红框重点标注。该图用于指导用户通过 VS Code 的扩展菜单选择“从 VSIX 安装...”来本地安装 Pi Agent 扩展插件。",
+    "keywords": [
+      "VS Code",
+      "Pi Agent",
+      "Pendant - Pi Agent for VS Code",
+      "扩展插件",
+      "从 VSIX 安装",
+      "已安装扩展",
+      "Windows 配置"
+    ],
+    "content_type": "image/png"
+  },
+  {
+    "id": "img_014",
+    "filename": "img_014.png",
+    "path": "knowledge_base/images/img_014.png",
+    "section": "AI Coding 编程使用手册",
+    "subsection": "▌ 04    vscode 配置pi agent 扩展插件",
+    "heading_path": [
+      "AI Coding 编程使用手册",
+      "▌ 04    vscode 配置pi agent 扩展插件",
+      "4.1在windows系统下"
+    ],
+    "description": "图片展示了在 VSCode 的 Pi Agent 扩展插件界面中配置模型与推理强度的操作。界面底部工具栏用红框标出了模型选择项“GLM-5.3”和推理强度选择项“中”，并配有红色说明文字“分别选择模型和选择推理强度”。点击推理强度“中”后展开下拉菜单，列出六个可选档位及其发送参数：MX 最高（作为 max 发送）、XH 超高（作为 max 发送）、H 高（作为 high 发送）、M 中（作为 medium 发送，当前选中）、L 低（作为 low 发送）、MI 最小（作为 low 发送）。该图用于指导用户在 Windows 系统下使用 Pi Agent 时，如何分别切换底层模型（如 GLM-5.3）和调整推理强度档位，以控制模型思考深度与响应效果。",
+    "keywords": [
+      "VSCode",
+      "Pi Agent",
+      "GLM-5.3",
+      "模型选择",
+      "推理强度",
+      "medium",
+      "max",
+      "high",
+      "low",
+      "插件配置",
+      "Windows"
+    ],
+    "content_type": "image/png"
+  },
+  {
+    "id": "img_015",
+    "filename": "img_015.png",
+    "path": "knowledge_base/images/img_015.png",
+    "section": "AI Coding 编程使用手册",
+    "subsection": "▌ 04    vscode 配置pi agent 扩展插件",
+    "heading_path": [
+      "AI Coding 编程使用手册",
+      "▌ 04    vscode 配置pi agent 扩展插件",
+      "4.1在windows系统下"
+    ],
+    "description": "图片展示 VSCode 深色界面中 Pi Agent 扩展的工具配置弹窗。红框圈出“内置”工具区域，列出 read、bash、powershell、edit、write、grep、find、ls 等内置工具及其开关状态：read、bash、edit、write、grep、find、ls 为开启，powershell 为关闭；红框下方 codemode 和 tool_search 也为关闭。底部输入区显示“询问任何内容”、模型 GLM-5.3 及扳手图标，背景可见“完成 1m 0s · 32 tok/s”等运行信息。该界面用于在 Windows 系统下配置 Pi Agent 扩展时查看和管理内置工具的启用状态。",
+    "keywords": [
+      "VSCode",
+      "Pi Agent",
+      "扩展插件",
+      "内置工具",
+      "工具开关",
+      "read",
+      "bash",
+      "powershell",
+      "edit",
+      "write",
+      "grep",
+      "find",
+      "ls",
+      "codemode",
+      "tool_search",
+      "GLM-5.3"
+    ],
+    "content_type": "image/png"
+  },
+  {
+    "id": "img_016",
+    "filename": "img_016.png",
+    "path": "knowledge_base/images/img_016.png",
+    "section": "AI Coding 编程使用手册",
+    "subsection": "▌ 04    vscode 配置pi agent 扩展插件",
+    "heading_path": [
+      "AI Coding 编程使用手册",
+      "▌ 04    vscode 配置pi agent 扩展插件",
+      "4.2在Linux系统下"
+    ],
+    "description": "该图展示了在 Linux 系统下配置 VSCode（Visual Studio Code）Pi Agent 扩展插件的操作界面。左侧活动栏中的“扩展”图标被红框标出（带数字 3 角标），主侧边栏打开了“扩展”面板并处于“已安装”列表视图，列表中可见 Codex Audio、Dev Containers、Docx/ODT Viewer、ESLint、Markdown All in One、Markdown Preview Mermaid Support 以及底部的“Pendant - Pi Agent for VS Code”（说明为“Pi for VS Code and VSCodium.”）。扩展面板右上角的“...”更多操作按钮被红框标出，点击后展开的下拉菜单中，“从 VSIX 安装...”选项被红框高亮。该图用于指导用户通过 VSCode 扩展面板的更多操作菜单选择“从 VSIX 安装...”，以手动安装 Pi Agent 相关的 VSIX 扩展包。",
+    "keywords": [
+      "VSCode",
+      "Visual Studio Code",
+      "Pi Agent",
+      "Pendant - Pi Agent for VS Code",
+      "从 VSIX 安装",
+      "VSIX",
+      "扩展插件",
+      "扩展管理",
+      "Linux",
+      "Codex Audio"
+    ],
+    "content_type": "image/png"
+  },
+  {
+    "id": "img_017",
+    "filename": "img_017.png",
+    "path": "knowledge_base/images/img_017.png",
+    "section": "AI Coding 编程使用手册",
+    "subsection": "▌ 05    常见问题解决",
+    "heading_path": [
+      "AI Coding 编程使用手册",
+      "▌ 05    常见问题解决"
+    ],
+    "description": "图片展示了一段 Codex 配置文件（config.toml）的 TOML 配置片段：上方为 [sandbox_workspace_write] 配置段，其中 network_access = true，表示允许沙箱工作区写入时访问网络；下方红框突出显示 [agents] 配置段，其中 enabled = false，表示禁用 agents 功能。该图用于“常见问题解决”章节，帮助用户通过修改配置项调整沙箱网络访问权限或关闭 agents，以排查相关问题。",
+    "keywords": [
+      "Codex",
+      "config.toml",
+      "sandbox_workspace_write",
+      "network_access",
+      "agents",
+      "enabled",
+      "禁用 agents",
+      "沙箱网络访问",
+      "常见问题解决",
+      "配置片段"
+    ],
+    "content_type": "image/png"
+  },
+  {
+    "id": "img_018",
+    "filename": "img_018.png",
+    "path": "knowledge_base/images/img_018.png",
+    "section": "AI Coding 编程使用手册",
+    "subsection": "▌ 05    常见问题解决",
+    "heading_path": [
+      "AI Coding 编程使用手册",
+      "▌ 05    常见问题解决"
+    ],
+    "description": "图片为深色终端/控制台中的单行报错信息截图，内容为“error building bubblewrap command: Fatal error: cannot enforce sandbox read-only path /workspace1”。该图属于《AI Coding 编程使用手册》的“05 常见问题解决”小节，展示了 AI Coding 运行环境在使用 bubblewrap（Linux 沙箱工具）构建沙箱命令时发生的致命错误：无法对工作区路径 /workspace1 强制执行沙箱只读限制。此报错可用于帮助用户排查容器/工作区目录权限、挂载属性或沙箱配置问题，从而解决 AI 编程工具启动或执行命令时的沙箱初始化失败。",
+    "keywords": [
+      "bubblewrap",
+      "sandbox",
+      "read-only path",
+      "/workspace1",
+      "error building bubblewrap command",
+      "AI Coding",
+      "常见问题解决",
+      "沙箱报错",
+      "终端错误"
+    ],
+    "content_type": "image/png"
+  },
+  {
+    "id": "img_019",
+    "filename": "img_019.png",
+    "path": "knowledge_base/images/img_019.png",
+    "section": "AI Coding 编程使用手册",
+    "subsection": "▌ 05    常见问题解决",
+    "heading_path": [
+      "AI Coding 编程使用手册",
+      "▌ 05    常见问题解决"
+    ],
+    "description": "图片展示 Codex（AI Coding 编程助手）的后续修改对话输入框。输入框占位提示为“Ask for follow-up changes”，左下角有“+”按钮；其右侧的黄色盾牌感叹号图标和“Full access”权限模式被红框重点标出，表示当前处于完全访问权限。右下角显示当前模型/推理强度为“GLM-5.3 Extra High”，最右侧为圆形向上箭头发送按钮。该图位于“常见问题解决”小节，主要用于提示用户关注或检查 Full access 权限设置，帮助排查因权限受限而无法执行后续修改或命令的问题；加号按钮用于添加内容/上下文，发送按钮用于提交后续修改请求。",
+    "keywords": [
+      "Codex",
+      "Full access",
+      "完全访问权限",
+      "GLM-5.3 Extra High",
+      "权限模式",
+      "常见问题解决",
+      "AI Coding",
+      "Ask for follow-up changes",
+      "对话输入框",
+      "发送按钮",
+      "加号按钮"
+    ],
+    "content_type": "image/png"
+  },
+  {
+    "id": "img_020",
+    "filename": "img_020.png",
+    "path": "knowledge_base/images/img_020.png",
+    "section": "AI Coding 编程使用手册",
+    "subsection": "▌ 05    常见问题解决",
+    "heading_path": [
+      "AI Coding 编程使用手册",
+      "▌ 05    常见问题解决"
+    ],
+    "description": "图片为深色界面下的错误提示截图，属于《AI Coding 编程使用手册》“05 常见问题解决”章节。画面左上角显示“Reconnecting 5/5”，表示自动重连已进行到第5次（共5次）；下方带感叹号图标的提示条显示“stream disconnected before completion: idle timeout waiting for SSE”。该图展示了 Codex 等 AI 编程工具在通过 SSE（Server-Sent Events）接收流式响应时，因等待 SSE 数据空闲超时导致流在完成前断开、且重连达到上限的常见故障，可用于帮助用户排查网络连接不稳定、代理设置、超时限制或服务端流式响应中断等问题。",
+    "keywords": [
+      "Codex",
+      "SSE 空闲超时",
+      "stream disconnected before completion",
+      "idle timeout waiting for SSE",
+      "Reconnecting 5/5",
+      "流式连接断开",
+      "重连失败",
+      "常见问题解决"
+    ],
+    "content_type": "image/png"
+  },
+  {
+    "id": "img_021",
+    "filename": "img_021.png",
+    "path": "knowledge_base/images/img_021.png",
+    "section": "AI Coding 编程使用手册",
+    "subsection": "▌ 05    常见问题解决",
+    "heading_path": [
+      "AI Coding 编程使用手册",
+      "▌ 05    常见问题解决"
+    ],
+    "description": "图片展示了 Codex 配置文件（TOML 格式）的代码片段截图（第 16 至 26 行），用于在“常见问题解决”章节中说明自定义模型提供商及沙箱网络权限的配置方法。第 16 行可见部分截断的 `mcp_client = true`；第 18 至 23 行配置了名为 `cch` 的自定义模型提供商 `[model_providers.cch]`，包含 `name = \"cch\"`、`base_url = \"http://hw.tokens.transcputing.com\"`、`wire_api = \"responses\"`、`requires_openai_auth = true` 以及流空闲超时参数 `stream_idle_timeout_ms = 600000`；第 24 行空行下方有一条红色下划线，用于分隔并强调下方的沙箱配置；第 25 至 26 行配置了 `[sandbox_workspace_write]` 下的 `network_access = true`。该配置可帮助用户解决 Codex 接入自定义模型服务时的接口协议、认证、流式响应超时以及沙箱工作区网络访问受限等常见问题。",
+    "keywords": [
+      "Codex",
+      "config.toml",
+      "model_providers.cch",
+      "base_url",
+      "wire_api",
+      "requires_openai_auth",
+      "stream_idle_timeout_ms",
+      "sandbox_workspace_write",
+      "network_access",
+      "常见问题解决"
+    ],
+    "content_type": "image/png"
+  },
+  {
+    "id": "img_022",
+    "filename": "img_022.png",
+    "path": "knowledge_base/images/img_022.png",
+    "section": "AI Coding 编程使用手册",
+    "subsection": "▌ 05    常见问题解决",
+    "heading_path": [
+      "AI Coding 编程使用手册",
+      "▌ 05    常见问题解决"
+    ],
+    "description": "图片展示了一个带感叹号图标的错误提示框，内容为调用 Responses API 时返回的 400 错误信息：b'{\"error\":{\"message\":\"Unsupported Responses API input item type: \\'custom_tool_call\\' None\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":400}}'。该报错表明请求中包含了 Responses API 不支持的输入项类型 'custom_tool_call'（对应值为 None），错误类型为 invalid_request_error，参数 param 为 null，状态码 code 为 400。在《AI Coding 编程使用手册》的“常见问题解决”章节中，该图用于说明 AI 编程工具或代理调用 Responses API 时因工具调用输入项格式不兼容而触发请求失败的问题，帮助用户定位并排查 custom_tool_call 类型不被当前接口或模型支持的错误。",
+    "keywords": [
+      "Responses API",
+      "custom_tool_call",
+      "Unsupported Responses API input item type",
+      "invalid_request_error",
+      "400错误",
+      "API报错",
+      "AI Coding",
+      "常见问题解决",
+      "工具调用"
+    ],
+    "content_type": "image/png"
+  },
+  {
+    "id": "img_023",
+    "filename": "img_023.png",
+    "path": "knowledge_base/images/img_023.png",
+    "section": "AI Coding 编程使用手册",
+    "subsection": "▌ 05    常见问题解决",
+    "heading_path": [
+      "AI Coding 编程使用手册",
+      "▌ 05    常见问题解决"
+    ],
+    "description": "图片展示了 OpenAI Codex（ChatGPT 桌面端）深色主题会话界面中的“更多操作”菜单及复制子菜单。当前会话标题为“对比 Qwen3 VL 脚本与模型配置”。图中用红框标出了右上角的“...”更多操作按钮、下拉菜单中的“Copy”选项，以及二级子菜单中的“Copy session ID”选项。展开的菜单还包含“Rename chat”“Remove from onnx-tool”“Archive chat”，复制子菜单还包含“Copy working directory”“Copy deeplink”“Copy as Markdown”。结合“常见问题解决”章节背景，该操作演示了如何复制当前会话的 Session ID（以及工作目录、深度链接等会话信息），用于问题排查、日志定位、会话恢复或向他人反馈故障。",
+    "keywords": [
+      "OpenAI Codex",
+      "ChatGPT",
+      "常见问题解决",
+      "Copy session ID",
+      "Copy working directory",
+      "Copy deeplink",
+      "Copy as Markdown",
+      "会话ID",
+      "更多操作菜单",
+      "onnx-tool"
+    ],
+    "content_type": "image/png"
+  },
+  {
+    "id": "img_024",
+    "filename": "img_024.png",
+    "path": "knowledge_base/images/img_024.png",
+    "section": "AI Coding 编程使用手册",
+    "subsection": "▌ 05    常见问题解决",
+    "heading_path": [
+      "AI Coding 编程使用手册",
+      "▌ 05    常见问题解决"
+    ],
+    "description": "图片展示了一个深色背景的圆角错误提示条，左侧为圆圈感叹号警告图标，右侧显示英文报错信息：“exceeded retry limit, last status: 429 Too Many Requests”。该提示表示请求重试次数已超过限制，最后一次返回的状态码为 429（Too Many Requests，即请求过多/触发限流）。结合所属章节“AI Coding 编程使用手册 > 05 常见问题解决”，该图用于说明在 AI 编程工具调用接口或模型服务时可能遇到的限流、并发过高或配额不足等常见报错，帮助用户识别并排查请求失败原因。图片本身未显示具体软件名称、菜单或配置项。",
+    "keywords": [
+      "AI Coding 编程使用手册",
+      "常见问题解决",
+      "exceeded retry limit",
+      "429 Too Many Requests",
+      "请求限流",
+      "重试超限",
+      "API 报错",
+      "错误提示"
+    ],
+    "content_type": "image/png"
+  },
+  {
+    "id": "img_025",
+    "filename": "img_025.png",
+    "path": "knowledge_base/images/img_025.png",
+    "section": "AI Coding 编程使用手册",
+    "subsection": "▌ 05    常见问题解决",
+    "heading_path": [
+      "AI Coding 编程使用手册",
+      "▌ 05    常见问题解决"
+    ],
+    "description": "该图片为 Codex（AI 编程工具）深色界面中的状态与报错提示截图，属于《AI Coding 编程使用手册》“05 常见问题解决”章节。画面自上而下依次显示三条信息：1）带压缩图标的“Context automatically compacted”，表示上下文已自动压缩；2）带网络图标的“Reconnecting 5/5”，表示正在进行第 5/5 次重连；3）底部灰色圆角警告条显示“stream disconnected before completion: Incomplete response returned, reason: max_output_tokens”，表示流式响应在完成前断开，返回了不完整响应，原因为达到最大输出 token 数限制（max_output_tokens）。该图用于帮助用户排查 Codex 在长上下文或单次输出过长时出现的响应中断与重连问题，提示用户可据此拆分任务、缩短单次输出或检查输出 token 上限配置后重试。",
+    "keywords": [
+      "Codex",
+      "常见问题解决",
+      "Context automatically compacted",
+      "上下文自动压缩",
+      "Reconnecting 5/5",
+      "重连",
+      "stream disconnected before completion",
+      "Incomplete response returned",
+      "max_output_tokens",
+      "输出 token 上限",
+      "响应中断",
+      "AI Coding 编程使用手册"
+    ],
+    "content_type": "image/png"
+  }
+]

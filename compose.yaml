@@ -1,0 +1,15 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: qa-bot
+    working_dir: /workspace
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+    ports:
+      - "721:8000"
+    volumes:
+      - .:/workspace
+    env_file:
+      - .env
+    restart: unless-stopped

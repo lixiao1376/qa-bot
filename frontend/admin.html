@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>使用监控后台</title>
+    <link rel="stylesheet" href="/style.css?v=20261225-composer-2">
+    <link rel="stylesheet" href="/admin.css?v=2">
+</head>
+<body class="admin-body">
+<main class="admin-shell">
+    <header class="admin-header">
+        <div>
+            <h1>使用监控后台</h1>
+            <p>查看 AI Coding 知识库助手的提问量、成功率和耗时情况</p>
+        </div>
+        <a class="admin-back-link" href="/">返回问答</a>
+    </header>
+
+    <form class="admin-toolbar" id="adminForm">
+        <label>
+            统计范围
+            <select id="adminDaysSelect">
+                <option value="1">近 1 天</option>
+                <option value="7" selected>近 7 天</option>
+                <option value="30">近 30 天</option>
+                <option value="90">近 90 天</option>
+            </select>
+        </label>
+
+        <button type="submit" id="loadDashboardButton">查看数据</button>
+    </form>
+
+    <div class="admin-notice" id="adminNotice">
+        选择统计范围后即可查看使用数据。
+    </div>
+
+    <section class="metric-grid" aria-label="核心指标">
+        <article class="metric-card">
+            <span>提问总数</span>
+            <strong id="metricTotal">--</strong>
+        </article>
+        <article class="metric-card">
+            <span>成功率</span>
+            <strong id="metricSuccessRate">--</strong>
+        </article>
+        <article class="metric-card">
+            <span>活跃会话</span>
+            <strong id="metricSessions">--</strong>
+        </article>
+        <article class="metric-card">
+            <span>平均耗时</span>
+            <strong id="metricAvgDuration">--</strong>
+        </article>
+        <article class="metric-card">
+            <span>P95 耗时</span>
+            <strong id="metricP95Duration">--</strong>
+        </article>
+    </section>
+
+    <section class="admin-panel">
+        <h2>每日趋势</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>日期</th>
+                        <th>提问数</th>
+                        <th>成功数</th>
+                        <th>失败数</th>
+                        <th>平均耗时</th>
+                    </tr>
+                </thead>
+                <tbody id="dailyBody"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <div class="admin-two-column">
+        <section class="admin-panel">
+            <h2>热门问题</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>问题</th>
+                            <th>次数</th>
+                        </tr>
+                    </thead>
+                    <tbody id="topQuestionsBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="admin-panel">
+            <h2>最近错误</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>时间</th>
+                            <th>问题</th>
+                            <th>错误</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recentErrorsBody"></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <section class="admin-panel">
+        <div class="panel-header">
+            <h2>最近请求</h2>
+            <span id="eventsSummary">暂无数据</span>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>时间</th>
+                        <th>会话</th>
+                        <th>问题</th>
+                        <th>状态</th>
+                        <th>耗时</th>
+                        <th>图片</th>
+                        <th>Token</th>
+                    </tr>
+                </thead>
+                <tbody id="eventsBody"></tbody>
+            </table>
+        </div>
+
+        <div class="pagination">
+            <button type="button" id="prevPageButton">上一页</button>
+            <button type="button" id="nextPageButton">下一页</button>
+        </div>
+    </section>
+</main>
+
+<script src="/admin.js?v=3"></script>
+</body>
+</html>
