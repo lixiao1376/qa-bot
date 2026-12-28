@@ -1,5 +1,6 @@
 import sqlite3
 from datetime import datetime, timedelta, timezone
+from types import SimpleNamespace
 
 import pytest
 from fastapi.testclient import TestClient
@@ -12,7 +13,7 @@ def client(tmp_path, monkeypatch):
 
     from app import main
 
-    def fake_ask(question, images):
+    def fake_ask(question, images, history=None):
         return {
             "question": question,
             "answer": "测试回答",
@@ -56,7 +57,7 @@ def test_ask_success_is_recorded(client):
 def test_ask_failure_is_recorded(client, monkeypatch):
     from app import main
 
-    def failing_ask(question, images):
+    def failing_ask(question, images, history=None):
         raise RuntimeError("model unavailable")
 
     monkeypatch.setattr(main, "ask_question", failing_ask)
@@ -90,12 +91,151 @@ def test_ask_works_without_session_header(client):
     assert events.json()["items"][0]["session_id"] is None
 
 
+def test_ask_passes_history_to_qa(client, monkeypatch):
+    from app import main
+
+    received_history = []
+
+    def fake_ask(question, images, history=None):
+        received_history.extend(history or [])
+        return {
+            "question": question,
+            "answer": "测试回答",
+            "images": [],
+            "usage": {},
+        }
+
+    monkeypatch.setattr(main, "ask_question", fake_ask)
+
+    response = client.post(
+        "/ask",
+        json={
+            "question": "那怎么配置？",
+            "history": [
+                {"role": "user", "content": "我是 Windows 环境"},
+                {"role": "assistant", "content": "好的，后续按 Windows 处理。"},
+            ],
+        },
+    )
+
+    assert response.status_code == 200
+    assert received_history == [
+        {"role": "user", "content": "我是 Windows 环境"},
+        {"role": "assistant", "content": "好的，后续按 Windows 处理。"},
+    ]
+
+
+def test_ask_rejects_invalid_history_role(client):
+    response = client.post(
+        "/ask",
+        json={
+            "question": "当前问题",
+            "history": [
+                {"role": "system", "content": "非法角色"},
+            ],
+        },
+    )
+
+    assert response.status_code == 422
+
+
+def test_history_is_limited_to_recent_200_messages(monkeypatch):
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "test-api-key")
+
+    from app import knowledge_qa
+
+    history = [
+        {"role": "user", "content": f"消息 {index}"}
+        for index in range(201)
+    ]
+
+    normalized = knowledge_qa.normalize_history(history)
+
+    assert len(normalized) == 200
+    assert normalized[0]["content"] == "消息 1"
+    assert normalized[-1]["content"] == "消息 200"
+
+
+def test_history_is_limited_by_total_length(monkeypatch):
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "test-api-key")
+
+    from app import knowledge_qa
+
+    history = [
+        {"role": "user", "content": "x" * 8000}
+        for _ in range(16)
+    ]
+
+    normalized = knowledge_qa.normalize_history(history)
+
+    assert len(normalized) == 15
+    assert sum(len(item["content"]) for item in normalized) == 120000
+
+
+def test_history_is_included_in_model_messages(monkeypatch):
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "test-api-key")
+
+    from app import knowledge_qa
+
+    monkeypatch.setattr(knowledge_qa, "load_manual", lambda: "手册内容")
+    monkeypatch.setattr(
+        knowledge_qa,
+        "retrieve_images",
+        lambda question: [],
+    )
+    monkeypatch.setattr(
+        knowledge_qa,
+        "filter_images_by_system",
+        lambda images, question: images,
+    )
+
+    captured_payload = {}
+
+    def fake_create(**payload):
+        captured_payload.update(payload)
+        return SimpleNamespace(
+            choices=[
+                SimpleNamespace(
+                    message=SimpleNamespace(
+                        content="模型回答",
+                        reasoning_content=None,
+                    )
+                )
+            ],
+            model="test-model",
+            usage=None,
+        )
+
+    monkeypatch.setattr(
+        knowledge_qa.client.chat.completions,
+        "create",
+        fake_create,
+    )
+
+    result = knowledge_qa.ask_question(
+        "那怎么配置？",
+        [],
+        [{"role": "user", "content": "我是 Windows 环境"}],
+    )
+
+    messages = captured_payload["messages"]
+
+    assert result["answer"] == "模型回答"
+    assert messages[0]["role"] == "system"
+    assert messages[1] == {
+        "role": "user",
+        "content": "我是 Windows 环境",
+    }
+    assert messages[2]["role"] == "user"
+    assert "那怎么配置？" in messages[2]["content"][0]["text"]
+
+
 def test_ask_accepts_more_than_three_images(client, monkeypatch):
     from app import main
 
     received_images = []
 
-    def fake_ask(question, images):
+    def fake_ask(question, images, history=None):
         received_images.extend(images)
         return {
             "question": question,

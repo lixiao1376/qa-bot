@@ -19,11 +19,15 @@ if not os.getenv("DEEPSEEK_API_KEY"):
 client = OpenAI(
     api_key=os.getenv("DEEPSEEK_API_KEY"),
     base_url=os.getenv("DEEPSEEK_BASE_URL"),
-    timeout=90.0,
+    timeout=180.0,
     max_retries=1,
 )
 
 MODEL = os.getenv("DEEPSEEK_MODEL", "deepseek")
+
+MAX_HISTORY_MESSAGES = 200
+MAX_HISTORY_MESSAGE_CHARS = 8_000
+MAX_HISTORY_TOTAL_CHARS = 120_000
 
 
 def load_manual():
@@ -46,7 +50,7 @@ def load_manual():
     ).strip()
 
 
-def build_image_context(images, max_images=4):
+def build_image_context(images):
     """把图片描述整理成模型可用的辅助上下文。"""
 
     if not images:
@@ -54,7 +58,7 @@ def build_image_context(images, max_images=4):
 
     lines = []
 
-    for index, image in enumerate(images[:max_images], 1):
+    for index, image in enumerate(images, 1):
         heading = " > ".join(
             str(item)
             for item in image.get("heading_path", [])
@@ -141,6 +145,52 @@ def normalize_user_images(images):
     return normalized
 
 
+def normalize_history(history):
+    """整理会话历史，并按最新优先策略控制上下文长度。"""
+
+    if not isinstance(history, (list, tuple)):
+        return []
+
+    selected = []
+    total_chars = 0
+
+    for item in reversed(history):
+        if len(selected) >= MAX_HISTORY_MESSAGES:
+            break
+
+        if isinstance(item, dict):
+            role = item.get("role")
+            content = item.get("content")
+        else:
+            role = getattr(item, "role", None)
+            content = getattr(item, "content", "")
+
+        if role not in ("user", "assistant"):
+            continue
+
+        content = str(content or "").strip()
+
+        if not content or content == "已停止生成。":
+            continue
+
+        content = content[:MAX_HISTORY_MESSAGE_CHARS]
+
+        if total_chars + len(content) > MAX_HISTORY_TOTAL_CHARS:
+            break
+
+        selected.append(
+            {
+                "role": role,
+                "content": content,
+            }
+        )
+        total_chars += len(content)
+
+    selected.reverse()
+
+    return selected
+
+
 def build_user_content(user_prompt, user_images):
     """构造 OpenAI 多模态用户消息。"""
 
@@ -211,7 +261,7 @@ def sanitize_request_payload_for_log(payload):
     return sanitized
 
 
-def ask_question(question: str, user_images=None):
+def ask_question(question: str, user_images=None, history=None):
     """根据手册、相关图片描述和用户上传图片生成回答。"""
 
     if not question or not question.strip():
@@ -219,13 +269,14 @@ def ask_question(question: str, user_images=None):
 
     question = question.strip()
     user_images = normalize_user_images(user_images)
+    history = normalize_history(history)
     manual = load_manual()
 
     print(f"已加载知识库，字符数：{len(manual)}")
     print("开始检索相关图片...")
 
     images = retrieve_images(question=question)
-    images = filter_images_by_system(images, question)[:4]
+    images = filter_images_by_system(images, question)
 
     print(f"图片检索完成，找到 {len(images)} 张图片")
 
@@ -238,6 +289,11 @@ def ask_question(question: str, user_images=None):
 4. 对公司内部路径、账号、权限、服务器地址、审批流程等无法从手册确认的信息，不要编造；可以说这些信息需要向管理员确认。
 5. 对通用操作系统、VSCode、网络、命令行、配置文件等问题，可以基于通用技术知识推理回答。
 6. 如果用户上传了报错截图，先读取截图里可见的报错信息、路径、命令、端口和版本号；无法辨认的内容不要猜测。
+
+上下文使用规则：
+1. 历史对话只用于理解当前问题的指代、用户环境、已尝试步骤和前序结论。
+2. 当前问题优先于历史问题；历史信息与手册冲突时，以手册为准。
+3. 不要因为历史内容主动扩展与当前问题无关的回答。
 
 诊断与信息收集规则：
 1. 用户描述安装失败、配置无效、登录失败、模型列表异常、命令执行失败、超时、断连或报错时，先判断现有信息是否足以定位原因。
@@ -309,6 +365,7 @@ def ask_question(question: str, user_images=None):
         "model": MODEL,
         "messages": [
             {"role": "system", "content": system_prompt},
+            *history,
             {"role": "user", "content": user_content},
         ],
         "temperature": 0.1,

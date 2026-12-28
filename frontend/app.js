@@ -1,22 +1,14 @@
 const chatMessages = document.getElementById("chatMessages");
-const threadScroll = document.getElementById("threadScroll");
 const questionInput = document.getElementById("questionInput");
 const sendButton = document.getElementById("sendButton");
-const sendLabel = document.getElementById("sendLabel");
 const uploadImageButton = document.getElementById("uploadImageButton");
 const imageInput = document.getElementById("imageInput");
 const composerAttachments = document.getElementById("composerAttachments");
-const composer = document.querySelector(".composer");
-const app = document.getElementById("app");
-const sidebarScrim = document.getElementById("sidebarScrim");
-const collapseSidebar = document.getElementById("collapseSidebar");
-const openSidebar = document.getElementById("openSidebar");
-const historySearch = document.getElementById("historySearch");
-const chatTitle = document.getElementById("chatTitle");
+const inputBox = document.querySelector(".input-box");
 const chatForm = document.getElementById("chatForm");
 const newChatBtn = document.getElementById("newChatBtn");
-const newTopChatBtn = document.getElementById("newTopChatBtn");
 const historyList = document.getElementById("historyList");
+const clearHistoryBtn = document.getElementById("clearHistoryBtn");
 
 const STORAGE_KEY = "qa-bot-chat-history-v1";
 const USAGE_SESSION_KEY = "qa-bot-usage-session-v1";
@@ -26,29 +18,33 @@ let state = {
     currentSessionId: null
 };
 
-let isSending = false;
-let pendingSessionId = null;
-let activeAbortController = null;
+const generatingSessionIds = new Set();
+const activeAbortControllers = new Map();
 let fallbackUsageSessionId = null;
 let pendingImages = [];
 
 const MAX_IMAGE_FILE_SIZE = 20 * 1024 * 1024;
 const MAX_IMAGE_DATA_URL_SIZE = 5 * 1024 * 1024;
+const MAX_HISTORY_MESSAGES = 200;
+const MAX_HISTORY_MESSAGE_CHARS = 8000;
+const MAX_HISTORY_TOTAL_CHARS = 120000;
+
 const COPY_ICON_HTML = `
     <svg viewBox="0 0 24 24" aria-hidden="true">
-        <rect x="8" y="8" width="12" height="12" rx="2"/>
-        <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
+        <rect x="8" y="8" width="12" height="12" rx="2" />
+        <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
     </svg>
 `;
+
 const COPIED_ICON_HTML = `
     <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="m5 12 4 4L19 6"/>
+        <path d="m5 12 4 4L19 6" />
     </svg>
 `;
+
 const copyActionTexts = new WeakMap();
 
 
-// Markdown 渲染配置
 if (window.marked) {
     marked.setOptions({
         breaks: true,
@@ -56,10 +52,6 @@ if (window.marked) {
     });
 }
 
-
-// ==================================================
-// 本地会话存储
-// ==================================================
 
 function createSessionId() {
     if (window.crypto && typeof window.crypto.randomUUID === "function") {
@@ -87,6 +79,43 @@ function getUsageSessionId() {
 
         return fallbackUsageSessionId;
     }
+}
+
+
+function normalizeImages(images) {
+    if (!Array.isArray(images)) {
+        return [];
+    }
+
+    return images
+        .filter(image => image && typeof image === "object")
+        .map(image => ({
+            id: image.id || "",
+            filename: image.filename || "",
+            url: image.url || "",
+            description: image.description || "",
+            score: image.score || 0,
+            section: image.section || "",
+            subsection: image.subsection || "",
+            heading_path: Array.isArray(image.heading_path)
+                ? image.heading_path
+                : []
+        }));
+}
+
+
+function normalizeUploadedImages(images) {
+    if (!Array.isArray(images)) {
+        return [];
+    }
+
+    return images
+        .filter(image => image && typeof image === "object")
+        .map(image => ({
+            dataUrl: String(image.dataUrl || ""),
+            name: String(image.name || "图片")
+        }))
+        .filter(image => image.dataUrl.startsWith("data:image/"));
 }
 
 
@@ -156,40 +185,12 @@ function saveState() {
 }
 
 
-function normalizeImages(images) {
-    if (!Array.isArray(images)) {
-        return [];
+function abortSessionRequest(sessionId) {
+    const activeAbortController = activeAbortControllers.get(sessionId);
+
+    if (activeAbortController) {
+        activeAbortController.abort();
     }
-
-    return images
-        .filter(image => image && typeof image === "object")
-        .map(image => ({
-            id: image.id || "",
-            filename: image.filename || "",
-            url: image.url || "",
-            description: image.description || "",
-            score: image.score || 0,
-            section: image.section || "",
-            subsection: image.subsection || "",
-            heading_path: Array.isArray(image.heading_path)
-                ? image.heading_path
-                : []
-        }));
-}
-
-
-function normalizeUploadedImages(images) {
-    if (!Array.isArray(images)) {
-        return [];
-    }
-
-    return images
-        .filter(image => image && typeof image === "object")
-        .map(image => ({
-            dataUrl: String(image.dataUrl || ""),
-            name: String(image.name || "图片")
-        }))
-        .filter(image => image.dataUrl.startsWith("data:image/"));
 }
 
 
@@ -273,7 +274,7 @@ function switchSession(sessionId) {
     saveState();
     renderHistoryList();
     renderCurrentSession();
-    app.classList.remove("mobile-open");
+    updateComposerState();
     questionInput.focus();
 }
 
@@ -285,6 +286,7 @@ function deleteSession(sessionId) {
         return;
     }
 
+    abortSessionRequest(sessionId);
     state.sessions = state.sessions.filter(item => item.id !== sessionId);
 
     if (state.currentSessionId === sessionId) {
@@ -301,6 +303,7 @@ function deleteSession(sessionId) {
     saveState();
     renderHistoryList();
     renderCurrentSession();
+    updateComposerState();
 }
 
 
@@ -313,67 +316,50 @@ function clearAllSessions() {
         return;
     }
 
+    [...activeAbortControllers.keys()].forEach(abortSessionRequest);
     state.sessions = [];
     state.currentSessionId = null;
     createSession();
     renderHistoryList();
     renderCurrentSession();
+    updateComposerState();
 }
 
 
-// ==================================================
-// 页面渲染
-// ==================================================
-
 function renderWelcome() {
     const welcome = document.createElement("div");
-    welcome.className = "welcome";
+    welcome.className = "welcome-container";
     welcome.id = "welcome";
-
-    const mark = document.createElement("div");
-    mark.className = "welcome-mark";
-    mark.innerHTML = `
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 3c0 5.4 3.6 9 9 9-5.4 0-9 3.6-9 9 0-5.4-3.6-9-9-9 5.4 0 9-3.6 9-9z"/>
-        </svg>
+    welcome.innerHTML = `
+        <h1>有什么可以帮忙？</h1>
+        <p>
+            基于 AI Coding 编程使用手册，支持 Codex、Pi Agent、
+            VSCode 配置和常见问题排查。
+        </p>
+        <div class="suggestions">
+            <button
+                type="button"
+                class="suggestion-btn"
+                data-question="VSCode 中如何安装 Pi Agent 插件？"
+            >
+                如何安装 Pi Agent 插件？
+            </button>
+            <button
+                type="button"
+                class="suggestion-btn"
+                data-question="Pi Agent 插件安装后如何配置 models.json？"
+            >
+                如何配置 models.json？
+            </button>
+            <button
+                type="button"
+                class="suggestion-btn"
+                data-question="Linux 环境下如何配置 Pi Agent？"
+            >
+                Linux 环境如何配置？
+            </button>
+        </div>
     `;
-
-    const title = document.createElement("h1");
-    title.textContent = "今天，想问点什么？";
-
-    const description = document.createElement("p");
-    description.textContent = "基于 AI Coding 使用手册，支持安装配置、环境差异和报错截图排查。";
-
-    const promptGrid = document.createElement("div");
-    promptGrid.className = "prompt-grid";
-
-    [
-        "VSCode 中如何安装 Pi Agent 插件？",
-        "Pi Agent 插件安装后如何配置 models.json？",
-        "Linux 环境下如何配置 Pi Agent？"
-    ].forEach(prompt => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "prompt";
-        button.dataset.question = prompt;
-
-        const label = document.createElement("span");
-        label.className = "prompt-label";
-        label.textContent = prompt;
-
-        const action = document.createElement("span");
-        action.className = "prompt-action";
-        action.textContent = "试试";
-
-        button.appendChild(label);
-        button.appendChild(action);
-        promptGrid.appendChild(button);
-    });
-
-    welcome.appendChild(mark);
-    welcome.appendChild(title);
-    welcome.appendChild(description);
-    welcome.appendChild(promptGrid);
 
     chatMessages.appendChild(welcome);
 }
@@ -383,11 +369,6 @@ function renderCurrentSession() {
     chatMessages.innerHTML = "";
 
     const session = getCurrentSession();
-    chatTitle.textContent = session?.title || "新对话";
-    chatMessages.classList.toggle(
-        "empty-thread",
-        !session || session.messages.length === 0
-    );
 
     if (!session || session.messages.length === 0) {
         renderWelcome();
@@ -408,7 +389,7 @@ function renderCurrentSession() {
         }
     });
 
-    if (isSending && pendingSessionId === session.id) {
+    if (generatingSessionIds.has(session.id)) {
         addLoadingMessage();
     }
 }
@@ -436,105 +417,53 @@ function formatHistoryTime(timestamp) {
 function renderHistoryList() {
     historyList.innerHTML = "";
 
-    const keyword = historySearch.value.trim().toLowerCase();
-    const sessions = [...state.sessions]
-        .sort((a, b) => b.updatedAt - a.updatedAt)
-        .filter(session => {
-            if (!keyword) {
-                return true;
-            }
-
-            return (
-                session.title.toLowerCase().includes(keyword)
-                || session.messages.some(message => {
-                    return String(message.content || "")
-                        .toLowerCase()
-                        .includes(keyword);
-                })
-            );
-        });
-
-    if (sessions.length === 0) {
+    if (state.sessions.length === 0) {
         const empty = document.createElement("div");
         empty.className = "history-empty";
-        empty.textContent = keyword ? "没有找到对话" : "暂无历史对话";
+        empty.textContent = "暂无历史对话";
         historyList.appendChild(empty);
         return;
     }
 
-    const today = [];
-    const recent = [];
-    const todayText = new Date().toDateString();
+    const sortedSessions = [...state.sessions].sort(
+        (a, b) => b.updatedAt - a.updatedAt
+    );
 
-    sessions.forEach(session => {
-        const group = (
-            new Date(session.updatedAt).toDateString() === todayText
-                ? today
-                : recent
-        );
-        group.push(session);
-    });
+    sortedSessions.forEach(session => {
+        const item = document.createElement("div");
+        item.className = "history-item";
 
-    [
-        ["今天", today],
-        ["近期", recent]
-    ].forEach(([label, group]) => {
-        if (group.length === 0) {
-            return;
+        if (session.id === state.currentSessionId) {
+            item.classList.add("active");
         }
 
-        const groupElement = document.createElement("div");
-        groupElement.className = "session-group";
+        item.dataset.sessionId = session.id;
 
-        const groupLabel = document.createElement("div");
-        groupLabel.className = "group-label";
-        groupLabel.textContent = label;
-        groupElement.appendChild(groupLabel);
+        const main = document.createElement("button");
+        main.type = "button";
+        main.className = "history-item-main";
 
-        group.forEach(session => {
-            const item = document.createElement("div");
-            item.className = "session-row";
+        const title = document.createElement("span");
+        title.className = "history-title";
+        title.textContent = session.title || "新对话";
 
-            if (session.id === state.currentSessionId) {
-                item.classList.add("active");
-            }
+        const time = document.createElement("span");
+        time.className = "history-time";
+        time.textContent = formatHistoryTime(session.updatedAt);
 
-            item.dataset.sessionId = session.id;
+        main.appendChild(title);
+        main.appendChild(time);
 
-            const main = document.createElement("button");
-            main.type = "button";
-            main.className = "session-select";
-            main.innerHTML = `
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M20 11.5a7.6 7.6 0 0 1-8 7.5 9 9 0 0 1-3.2-.6L4 20l1.4-4.3A7.4 7.4 0 0 1 4 11.5 7.6 7.6 0 0 1 12 4a7.6 7.6 0 0 1 8 7.5Z"/>
-                </svg>
-            `;
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "delete-history-btn";
+        deleteButton.textContent = "删除";
+        deleteButton.title = "删除这个对话";
+        deleteButton.dataset.sessionId = session.id;
 
-            const title = document.createElement("span");
-            title.className = "session-name";
-            title.textContent = session.title || "新对话";
-            main.appendChild(title);
-
-            const deleteButton = document.createElement("button");
-            deleteButton.type = "button";
-            deleteButton.className = "session-options";
-            deleteButton.title = "删除这个对话";
-            deleteButton.ariaLabel = "删除这个对话";
-            deleteButton.dataset.sessionId = session.id;
-            deleteButton.innerHTML = `
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <circle cx="5" cy="12" r="1"/>
-                    <circle cx="12" cy="12" r="1"/>
-                    <circle cx="19" cy="12" r="1"/>
-                </svg>
-            `;
-
-            item.appendChild(main);
-            item.appendChild(deleteButton);
-            groupElement.appendChild(item);
-        });
-
-        historyList.appendChild(groupElement);
+        item.appendChild(main);
+        item.appendChild(deleteButton);
+        historyList.appendChild(item);
     });
 }
 
@@ -542,7 +471,7 @@ function renderHistoryList() {
 function createCopyAction(text) {
     const button = document.createElement("button");
     button.type = "button";
-    button.className = "icon-button";
+    button.className = "copy-btn";
     button.title = "复制内容";
     button.ariaLabel = "复制内容";
     button.dataset.copyAction = "true";
@@ -611,15 +540,13 @@ function addUserMessage(question, uploadedImages = []) {
     const message = document.createElement("div");
     message.className = "message user";
 
-    const meta = document.createElement("div");
-    meta.className = "message-meta";
-    meta.textContent = "你";
+    const content = document.createElement("div");
+    content.className = "message-content";
 
     const normalizedUploadedImages = normalizeUploadedImages(uploadedImages);
-    let imageBox = null;
 
     if (normalizedUploadedImages.length > 0) {
-        imageBox = document.createElement("div");
+        const imageBox = document.createElement("div");
         imageBox.className = "uploaded-images";
 
         normalizedUploadedImages.forEach((image, index) => {
@@ -629,11 +556,13 @@ function addUserMessage(question, uploadedImages = []) {
             imageBox.appendChild(img);
         });
 
+        content.appendChild(imageBox);
     }
 
-    const bubble = document.createElement("div");
-    bubble.className = "user-bubble";
-    bubble.textContent = question || "请分析这张图片";
+    const text = document.createElement("div");
+    text.className = "message-text";
+    text.textContent = question || "请分析这张图片";
+    content.appendChild(text);
 
     const actions = document.createElement("div");
     actions.className = "message-actions";
@@ -641,13 +570,8 @@ function addUserMessage(question, uploadedImages = []) {
         createCopyAction(question || "请分析这张图片")
     );
 
-    message.appendChild(meta);
-    message.appendChild(bubble);
-    if (imageBox) {
-        message.appendChild(imageBox);
-    }
-    message.appendChild(actions);
-
+    content.appendChild(actions);
+    message.appendChild(content);
     chatMessages.appendChild(message);
     scrollToBottom();
 }
@@ -657,31 +581,24 @@ function addAssistantMessage(answer, isError = false) {
     const message = document.createElement("div");
     message.className = "message assistant";
 
-    const head = document.createElement("div");
-    head.className = "assistant-head";
-    head.innerHTML = `
-        <span class="assistant-avatar" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-                <path d="M12 3c0 5.4 3.6 9 9 9-5.4 0-9 3.6-9 9 0-5.4-3.6-9-9-9 5.4 0 9-3.6 9-9z"/>
-            </svg>
-        </span>
-        <span class="assistant-name">Knowledge AI</span>
-        <span class="assistant-caption">手册问答</span>
-    `;
-
     const content = document.createElement("div");
-    content.className = "assistant-content";
+    content.className = "message-content";
+
+    const answerBox = document.createElement("div");
+    answerBox.className = "message-text";
 
     if (isError) {
-        content.classList.add("error-text");
-        content.textContent = answer;
+        answerBox.classList.add("error-text");
+        answerBox.textContent = answer;
     } else if (window.marked && window.DOMPurify) {
-        content.innerHTML = DOMPurify.sanitize(
+        answerBox.innerHTML = DOMPurify.sanitize(
             marked.parse(answer || "模型没有返回回答。")
         );
     } else {
-        content.textContent = answer || "模型没有返回回答。";
+        answerBox.textContent = answer || "模型没有返回回答。";
     }
+
+    content.appendChild(answerBox);
 
     const actions = document.createElement("div");
     actions.className = "message-actions";
@@ -689,10 +606,8 @@ function addAssistantMessage(answer, isError = false) {
         createCopyAction(answer || "模型没有返回回答。")
     );
 
-    message.appendChild(head);
+    content.appendChild(actions);
     message.appendChild(content);
-    message.appendChild(actions);
-
     chatMessages.appendChild(message);
     scrollToBottom();
 }
@@ -703,29 +618,20 @@ function addLoadingMessage() {
     loading.className = "message assistant";
     loading.id = "loadingMessage";
 
-    const head = document.createElement("div");
-    head.className = "assistant-head";
-    head.innerHTML = `
-        <span class="assistant-avatar" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-                <path d="M12 3c0 5.4 3.6 9 9 9-5.4 0-9 3.6-9 9 0-5.4-3.6-9-9-9 5.4 0 9-3.6 9-9z"/>
-            </svg>
-        </span>
-        <span class="assistant-name">Knowledge AI</span>
-        <span class="assistant-caption">正在检索手册</span>
-    `;
-
     const content = document.createElement("div");
-    content.className = "assistant-content";
+    content.className = "message-content";
 
-    const typing = document.createElement("span");
-    typing.className = "typing";
-    typing.innerHTML = "<i></i><i></i><i></i>";
+    const text = document.createElement("div");
+    text.className = "loading-text";
+    text.textContent = "正在检索手册";
 
-    content.appendChild(typing);
-    loading.appendChild(head);
+    const dots = document.createElement("span");
+    dots.className = "loading-dots";
+    dots.innerHTML = "<span></span><span></span><span></span>";
+
+    text.appendChild(dots);
+    content.appendChild(text);
     loading.appendChild(content);
-
     chatMessages.appendChild(loading);
     scrollToBottom();
 }
@@ -741,7 +647,7 @@ function removeLoadingMessage() {
 
 
 function scrollToBottom() {
-    threadScroll.scrollTop = threadScroll.scrollHeight;
+    chatMessages.scrollTop = chatMessages.scrollHeight;
 }
 
 
@@ -755,15 +661,17 @@ function resizeQuestionInput() {
 function updateComposerState() {
     const hasQuestion = Boolean(questionInput.value.trim());
     const hasImage = pendingImages.length > 0;
+    const isCurrentSessionSending = generatingSessionIds.has(
+        state.currentSessionId
+    );
 
-    sendButton.dataset.state = isSending ? "loading" : "idle";
-    sendButton.disabled = !isSending && !hasQuestion && !hasImage;
-    sendLabel.textContent = isSending ? "停止" : "发送";
+    sendButton.dataset.state = isCurrentSessionSending ? "loading" : "idle";
+    sendButton.disabled = !isCurrentSessionSending && !hasQuestion && !hasImage;
     sendButton.setAttribute(
         "aria-label",
-        isSending ? "停止生成" : "发送问题"
+        isCurrentSessionSending ? "停止生成" : "发送问题"
     );
-    sendButton.title = isSending ? "停止生成" : "发送问题";
+    sendButton.title = isCurrentSessionSending ? "停止生成" : "发送问题";
 }
 
 
@@ -910,9 +818,57 @@ function clearPendingImages() {
 }
 
 
-// ==================================================
-// 问答请求
-// ==================================================
+function buildSessionHistory(session) {
+    if (!session || !Array.isArray(session.messages)) {
+        return [];
+    }
+
+    const selected = [];
+    let totalChars = 0;
+
+    for (
+        let index = session.messages.length - 1;
+        index >= 0 && selected.length < MAX_HISTORY_MESSAGES;
+        index--
+    ) {
+        const message = session.messages[index];
+
+        if (
+            !message
+            || message.isError
+            || message.content === "已停止生成。"
+        ) {
+            continue;
+        }
+
+        const content = String(message.content || "").trim();
+
+        if (!content) {
+            continue;
+        }
+
+        const truncatedContent = content.slice(
+            0,
+            MAX_HISTORY_MESSAGE_CHARS
+        );
+
+        if (
+            totalChars + truncatedContent.length
+            > MAX_HISTORY_TOTAL_CHARS
+        ) {
+            break;
+        }
+
+        selected.unshift({
+            role: message.role === "user" ? "user" : "assistant",
+            content: truncatedContent
+        });
+        totalChars += truncatedContent.length;
+    }
+
+    return selected;
+}
+
 
 async function sendQuestion(question) {
     question = String(question || "").trim();
@@ -922,17 +878,18 @@ async function sendQuestion(question) {
         question = "请分析这张报错图片，说明可能原因并给出处理步骤。";
     }
 
-    if (!question || isSending) {
+    const session = ensureCurrentSession();
+    const sessionId = session.id;
+
+    if (!question || generatingSessionIds.has(sessionId)) {
         return;
     }
 
-    const session = ensureCurrentSession();
-    const sessionId = session.id;
     const abortController = new AbortController();
+    const history = buildSessionHistory(session);
 
-    isSending = true;
-    pendingSessionId = sessionId;
-    activeAbortController = abortController;
+    generatingSessionIds.add(sessionId);
+    activeAbortControllers.set(sessionId, abortController);
     updateComposerState();
 
     const welcome = document.getElementById("welcome");
@@ -963,7 +920,8 @@ async function sendQuestion(question) {
             },
             body: JSON.stringify({
                 question,
-                images: uploadedImages.map(image => image.dataUrl)
+                images: uploadedImages.map(image => image.dataUrl),
+                history
             }),
             signal: abortController.signal
         });
@@ -1004,24 +962,20 @@ async function sendQuestion(question) {
 
         if (state.currentSessionId === sessionId) {
             removeLoadingMessage();
-            addAssistantMessage(errorMessage.content, true);
+            addAssistantMessage(errorMessage.content, !isAborted);
         }
     } finally {
-        if (activeAbortController === abortController) {
-            activeAbortController = null;
-            isSending = false;
-            pendingSessionId = null;
-        }
+        activeAbortControllers.delete(sessionId);
+        generatingSessionIds.delete(sessionId);
 
         updateComposerState();
-        questionInput.focus();
+
+        if (state.currentSessionId === sessionId) {
+            questionInput.focus();
+        }
     }
 }
 
-
-// ==================================================
-// 事件绑定
-// ==================================================
 
 questionInput.addEventListener("keydown", event => {
     if (event.isComposing) {
@@ -1042,12 +996,25 @@ questionInput.addEventListener("input", () => {
 
 
 sendButton.addEventListener("click", () => {
-    if (isSending) {
-        activeAbortController?.abort();
+    const activeAbortController = activeAbortControllers.get(
+        state.currentSessionId
+    );
+
+    if (activeAbortController) {
+        activeAbortController.abort();
         return;
     }
 
     sendQuestion(questionInput.value);
+});
+
+
+chatForm.addEventListener("submit", event => {
+    event.preventDefault();
+
+    if (!generatingSessionIds.has(state.currentSessionId)) {
+        sendQuestion(questionInput.value);
+    }
 });
 
 
@@ -1074,24 +1041,20 @@ questionInput.addEventListener("paste", event => {
 });
 
 
-chatForm.addEventListener("submit", event => {
+inputBox.addEventListener("dragover", event => {
     event.preventDefault();
+    inputBox.classList.add("drag-over");
 });
 
 
-composer.addEventListener("dragover", event => {
-    event.preventDefault();
-    composer.classList.add("drag-over");
+inputBox.addEventListener("dragleave", () => {
+    inputBox.classList.remove("drag-over");
 });
 
 
-composer.addEventListener("dragleave", () => {
-    composer.classList.remove("drag-over");
-});
-
-composer.addEventListener("drop", event => {
+inputBox.addEventListener("drop", event => {
     event.preventDefault();
-    composer.classList.remove("drag-over");
+    inputBox.classList.remove("drag-over");
 
     const files = Array.from(
         event.dataTransfer?.files || []
@@ -1125,26 +1088,26 @@ chatMessages.addEventListener("click", event => {
         return;
     }
 
-    const promptButton = event.target.closest(".prompt");
+    const suggestionButton = event.target.closest(".suggestion-btn");
 
-    if (promptButton) {
-        sendQuestion(promptButton.dataset.question);
+    if (suggestionButton) {
+        sendQuestion(suggestionButton.dataset.question);
     }
 });
 
 
 historyList.addEventListener("click", event => {
-    const deleteButton = event.target.closest(".session-options");
+    const deleteButton = event.target.closest(".delete-history-btn");
 
     if (deleteButton) {
         deleteSession(deleteButton.dataset.sessionId);
         return;
     }
 
-    const item = event.target.closest(".session-select");
+    const item = event.target.closest(".history-item-main");
 
     if (item) {
-        switchSession(item.closest(".session-row").dataset.sessionId);
+        switchSession(item.closest(".history-item").dataset.sessionId);
     }
 });
 
@@ -1163,62 +1126,16 @@ function startNewChat() {
 
     createSession();
     clearPendingImages();
-    app.classList.remove("mobile-open");
-    app.classList.remove("sidebar-closed");
     renderHistoryList();
     renderCurrentSession();
+    updateComposerState();
     questionInput.focus();
 }
 
 
 newChatBtn.addEventListener("click", startNewChat);
-newTopChatBtn.addEventListener("click", startNewChat);
+clearHistoryBtn.addEventListener("click", clearAllSessions);
 
-historySearch.addEventListener("input", renderHistoryList);
-
-collapseSidebar.addEventListener("click", () => {
-    if (window.innerWidth <= 680) {
-        app.classList.remove("mobile-open");
-    } else {
-        app.classList.add("sidebar-closed");
-    }
-});
-
-openSidebar.addEventListener("click", () => {
-    if (window.innerWidth <= 680) {
-        app.classList.toggle("mobile-open");
-    } else {
-        app.classList.remove("sidebar-closed");
-    }
-});
-
-sidebarScrim.addEventListener("click", () => {
-    app.classList.remove("mobile-open");
-});
-
-document.addEventListener("keydown", event => {
-    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
-        event.preventDefault();
-
-        if (window.innerWidth <= 680) {
-            app.classList.add("mobile-open");
-        } else {
-            app.classList.remove("sidebar-closed");
-        }
-
-        historySearch.focus();
-    }
-
-    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "n") {
-        event.preventDefault();
-        startNewChat();
-    }
-});
-
-
-// ==================================================
-// 初始化
-// ==================================================
 
 loadState();
 

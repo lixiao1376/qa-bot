@@ -1,7 +1,7 @@
 import re
 import time
 from pathlib import Path
-from typing import Annotated, Optional
+from typing import Annotated, Literal, Optional
 
 from fastapi import FastAPI, Header, HTTPException, Query
 from fastapi.staticfiles import StaticFiles
@@ -40,9 +40,17 @@ app.mount(
 )
 
 
+class HistoryMessage(BaseModel):
+    role: Literal["user", "assistant"]
+    content: str = Field(..., min_length=1)
+
+
 class QuestionRequest(BaseModel):
     question: str = Field(..., min_length=1)
     images: list[str] = Field(
+        default_factory=list
+    )
+    history: list[HistoryMessage] = Field(
         default_factory=list
     )
 
@@ -101,7 +109,11 @@ def ask(
         raise
 
     try:
-        result = ask_question(question, request.images)
+        result = ask_question(
+            question,
+            request.images,
+            [message.model_dump() for message in request.history],
+        )
     except Exception as exc:
         record_usage(
             session_id=session_id,
